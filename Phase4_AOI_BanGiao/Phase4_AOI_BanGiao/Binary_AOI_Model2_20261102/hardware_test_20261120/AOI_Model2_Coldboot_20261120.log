@@ -1,0 +1,13 @@
+Weights CRC32: M1=73A94A5C (expected 73A94A5C), M2=701CA5D3 (expected 701CA5D3)
+AOI Model 2: retrained 2026-11-01, INT8 RGB CHW 128x128, NG threshold 72%
+========================================
+STM32N6-GettingStarted-ObjectDetection unversioned (dev)
+Build date & time: Nov  2 2026 11:49:32
+Compiler: GCC 13.3.1
+HAL: 1.4.0
+STEdgeAI Tools: 4.0.0
+NN model: best_int8_pad_tail_OE_3_3_1
+========================================
+Input: UART PC injection, 1920x1080 RGB888 at 921600 8N1.
+BENCH scale 1280x720->800x450: bilinear 32772 us, box 15604 us, nearest 19495 us
+Press the USER1 button to capture one frame

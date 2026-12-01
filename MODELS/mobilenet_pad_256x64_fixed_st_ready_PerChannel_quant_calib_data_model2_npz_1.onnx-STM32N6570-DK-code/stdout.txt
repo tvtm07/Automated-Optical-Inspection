@@ -1,0 +1,111 @@
+>>> stedgeai generate --model mobilenet_pad_256x64_fixed_st_ready_PerChannel_quant_calib_data_model2_npz_1.onnx --st-neural-art custom@/tmp/stm32ai_service/a57a0a1a-20d2-49e7-9914-9af0e2dfd134/profile-6ef13a3e-80b8-4d5b-b6c2-864a6717196c.json --target stm32n6 --optimize.export_hybrid True --name network --workspace workspace --output output
+ST Edge AI Core v4.0.1-20581 7ed50de05
+ >>>> EXECUTING NEURAL ART COMPILER
+   atonn -i "/tmp/stm32ai_service/a57a0a1a-20d2-49e7-9914-9af0e2dfd134/output/mobilenet_pad_256x64_fixed_st_ready_PerChannel_quant_calib_data_model2_npz_1_OE_3_3_1.onnx" --json-quant-file "/tmp/stm32ai_service/a57a0a1a-20d2-49e7-9914-9af0e2dfd134/output/mobilenet_pad_256x64_fixed_st_ready_PerChannel_quant_calib_data_model2_npz_1_OE_3_3_1_Q.json" -g "network.c" --load-mdesc "/app/stm32ai/Utilities/configs/stm32n6.mdesc" --load-mpool "/app/stm32ai/Utilities/linux/targets/stm32/resources/NPU/STM32N6xx/stm32n6.mpool" --load-cdesc cortex-m55.cdesc --save-mpool-file "/tmp/stm32ai_service/a57a0a1a-20d2-49e7-9914-9af0e2dfd134/workspace/neural_art__network/stm32n6.mpool" --out-dir-prefix "/tmp/stm32ai_service/a57a0a1a-20d2-49e7-9914-9af0e2dfd134/workspace/neural_art__network/" --network-name "network" --native-float --cache-maintenance --Ocache-opt --enable-virtual-mem-pools --Os --Oauto-sched --enable-epoch-controller --optimization 3 --enable-virtual-mem-pools --Ocache-opt --cache-maintenance --Oauto-sched --Omax-ca-pipe 4 --output-info-file "c_info.json" --generate-stai
+ <<<< DONE EXECUTING NEURAL ART COMPILER
+ >>>> EXECUTING EPOCH_CONTROLLER POST_PROCESSING
+ <<<< DONE EXECUTING EPOCH_CONTROLLER POST_PROCESSING
+ Exec/report summary (generate)
+ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ model file         :   mobilenet_pad_256x64_fixed_st_ready_PerChannel_quant_calib_data_model2_npz_1.onnx   
+ type               :   onnx                                                                                                                                          
+ c_name             :   network                                                                                                                                       
+ compression        :   lossless                                                                                                                                      
+ options            :   allocate-inputs, allocate-outputs, use-lite-runtime, use-st-ai                                                                                
+ optimization       :   balanced                                                                                                                                      
+ target/series      :   stm32n6npu                                                                                                                                    
+ workspace dir      :   workspace                                                                           
+ output dir         :   output                                                                              
+ model_fmt          :   float                                                                                                                                         
+ model_name         :   mobilenet_pad_256x64_fixed_st_ready_PerChannel_quant_calib_data_model2_npz_1                                                                  
+ model_hash         :   0xe214004b4de7fa64d4d5df589176a19e                                                                                                            
+ params #           :   2,209,378 items (8.43 MiB)                                                                                                                    
+ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ input 1/1          :   'Input_0_out_0', int8(1x3x256x64), 48.00 KBytes, QLinear(0.003921569,-128,int8), activations                                                  
+ output 1/1         :   'Quantize_210_out_0', int8(1x2), 2 Bytes, QLinear(0.023099884,1,int8), activations                                                            
+ macc               :   113,219,969                                                                                                                                   
+ weights (ro)       :   2,324,465 B (2.22 MiB) (1 segment) / -6,513,047(-73.7%) vs float model                                                                        
+ activations (rw)   :   491,520 B (480.00 KiB) (2 segments) *                                                                                                         
+ ram (total)        :   491,520 B (480.00 KiB) = 491,520 + 0 + 0                                                                                                      
+ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ (*) 'input'/'output' buffers are allocated in the activations buffer
+Computing AI RT data/code size (target=stm32n6npu)..
+Compilation details
+   ---------------------------------------------------------------------------------
+Compiler version: 1.1.3-275
+Compiler arguments:  -i mobilenet_pad_256x64_fixed_st_ready_PerChannel_quant_calib_data_model2_npz_1_OE_3_3_1.onnx --json-quant-file mobilenet_pad_256x64_fixed_st_ready_PerChannel_quant_calib_data_model2_npz_1_OE_3_3_1_Q.json -g network.c --load-mdesc stm32n6.mdesc --load-mpool stm32n6.mpool --load-cdesc cortex-m55.cdesc --save-mpool-file stm32n6.mpool --out-dir-prefix neural_art__network/ --network-name network --native-float --cache-maintenance --Ocache-opt --enable-virtual-mem-pools --Os --Oauto-sched --enable-epoch-controller --optimization 3 --enable-virtual-mem-pools --Ocache-opt --cache-maintenance --Oauto-sched --Omax-ca-pipe 4 --output-info-file c_info.json --generate-stai
+====================================================================================
+Memory usage information  (input/output buffers are included in activations)
+   ---------------------------------------------------------------------------------
+	flexMEM    [0x34000000 - 0x34000000]:          0  B /          0  B  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	cpuRAM1    [0x34064000 - 0x34064000]:          0  B /          0  B  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	cpuRAM2    [0x34100000 - 0x34200000]:          0  B /      1.000 MB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	npuRAM3    [0x34200000 - 0x34270000]:          0  B /    448.000 kB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	npuRAM4    [0x34270000 - 0x342E0000]:     96.000 kB /    448.000 kB  ( 21.43 % used) -- weights:          0  B (  0.00 % used)  activations:     96.000 kB ( 21.43 % used)
+	npuRAM5    [0x342E0000 - 0x34350000]:    384.000 kB /    448.000 kB  ( 85.71 % used) -- weights:          0  B (  0.00 % used)  activations:    384.000 kB ( 85.71 % used)
+	npuRAM6    [0x34350000 - 0x343C0000]:          0  B /    448.000 kB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	octoFlash  [0x71000000 - 0x78000000]:      2.217 MB /    112.000 MB  (  1.98 % used) -- weights:      2.217 MB (  1.98 % used)  activations:          0  B (  0.00 % used)
+	hyperRAM   [0x90000000 - 0x92000000]:          0  B /     32.000 MB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+Total:                                             2.686 MB                                  -- weights:      2.217 MB                  activations:    480.000 kB
+====================================================================================
+Used memory ranges
+   ---------------------------------------------------------------------------------
+	npuRAM4    [0x34270000 - 0x342E0000]: 0x34270000-0x34288000
+	npuRAM5    [0x342E0000 - 0x34350000]: 0x342E0000-0x34340000
+	octoFlash  [0x71000000 - 0x78000000]: 0x71000000-0x71237800
+====================================================================================
+Epochs details
+   ---------------------------------------------------------------------------------
+Total number of epochs                               54
+>> pure software (SW) epochs                          0
+>> hybrid epochs (using both software and hardware)   0
+>> pure hardware (HW or EC) epochs                   54  (implemented in 1 epoch controller blobs/meta epochs)
++-------------------+------+---------+
+| epoch ID          | Type | Details |
++-------------------+------+---------+
+| epochs    1 -> 54 |  EC  |         |
++-------------------+------+---------+
+====================================================================================
+ Requested memory size by section - "stm32n6npu" target
+ ------------------------------- ------- ----------- ------ ---------
+ module                             text      rodata   data       bss
+ ------------------------------- ------- ----------- ------ ---------
+ EC Blobs                              2     119,616      0         0
+ network.o                            68     110,129      0         0
+ stai_network.o                        0           0      0         0
+ NetworkRuntime1201_CM55_GCC.a         0           0      0         0
+ lib (toolchain)*                      0           0      0         0
+ ll atonn runtime                  3,156       2,290      0        13
+ ------------------------------- ------- ----------- ------ ---------
+ RT total**                        3,226     232,035      0        13
+ ------------------------------- ------- ----------- ------ ---------
+ weights                               0   2,324,465      0         0
+ activations                           0           0      0   491,520
+ io                                    0           0      0         0
+ ------------------------------- ------- ----------- ------ ---------
+ TOTAL                             3,226   2,556,500      0   491,533
+ ------------------------------- ------- ----------- ------ ---------
+ *  toolchain objects (libm/libgcc*)
+ ** RT AI runtime objects (kernels+infrastructure)
+  Summary - "stm32n6npu" target
+  -------------------------------------------------
+               FLASH (ro)     %*   RAM (rw)      %
+  -------------------------------------------------
+  RT total        235,261   9.2%         13   0.0%
+  -------------------------------------------------
+  TOTAL         2,559,726           491,533
+  -------------------------------------------------
+  *  rt/total
+ Generated files (9)
+ ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ mobilenet_pad_256x64_fixed_st_ready_PerChannel_quant_calib_data_model2_npz_1_OE_3_3_1.onnx
+ mobilenet_pad_256x64_fixed_st_ready_PerChannel_quant_calib_data_model2_npz_1_OE_3_3_1_Q.json
+ network.c
+ stai_network.h
+ stai_network.c
+ network_c_info.json
+ network_atonbuf.xSPI2.raw
+ network.h
+ network_ecblobs.h
+Creating txt report file network_generate_report.txt
+elapsed time (GENERATE): 13.282s

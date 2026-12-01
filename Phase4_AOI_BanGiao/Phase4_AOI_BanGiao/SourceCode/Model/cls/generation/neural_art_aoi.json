@@ -1,0 +1,8 @@
+{
+  "Profiles": {
+    "aoi": {
+      "memory_pool": "D:\\AOI_Training_Runtime\\model2_integration_20261102\\aoi_model2.mpool",
+      "options": "--native-float --cache-maintenance --Ocache-opt --Os --Oauto-sched"
+    }
+  }
+}

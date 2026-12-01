@@ -1,0 +1,31 @@
+﻿{
+    "compiler":  "D:\\STEdgeAI\\4.1\\Utilities\\windows\\stedgeai.exe",
+    "model_sha256":  "7EEF0239C3191BFA33288024AF9CC1C1985A9FC77E8FC1915A4FE4378D371C50",
+    "arguments":  [
+                      "generate",
+                      "--model",
+                      "D:\\AOI_Training_Runtime\\model2_codegen\\20261102_104253\\model2_int8.onnx",
+                      "--name",
+                      "network_cls",
+                      "--target",
+                      "stm32n6",
+                      "--st-neural-art",
+                      "--input-data-type",
+                      "int8",
+                      "--output-data-type",
+                      "int8",
+                      "--inputs-ch-position",
+                      "chfirst",
+                      "--c-api",
+                      "st-ai",
+                      "--pack",
+                      "gcc",
+                      "--output",
+                      "D:\\AOI_Training_Runtime\\model2_codegen\\20261102_104253\\generated",
+                      "--workspace",
+                      "D:\\AOI_Training_Runtime\\model2_codegen\\20261102_104253\\workspace"
+                  ],
+    "board":  "STM32N6570-DK",
+    "status":  "generated",
+    "memory_pool":  "compiler default: standalone generation, integration mapping still required"
+}

@@ -1,0 +1,1226 @@
+{
+  "comparison": "QDQ stored integer parameters vs quantization of the float model from this training run",
+  "tensor_count": 106,
+  "total_parameters_checked": 680970,
+  "exact_code_match_fraction": 1.0,
+  "max_code_difference": 0,
+  "tensors": [
+    {
+      "tensor": "classifier.bias",
+      "shape": [
+        2
+      ],
+      "dtype": "int32",
+      "elements": 2,
+      "equal_elements": 2,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "classifier.weight",
+      "shape": [
+        2,
+        1280
+      ],
+      "dtype": "int8",
+      "elements": 2560,
+      "equal_elements": 2560,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_538",
+      "shape": [
+        16,
+        3,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 432,
+      "equal_elements": 432,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_539",
+      "shape": [
+        16
+      ],
+      "dtype": "int32",
+      "elements": 16,
+      "equal_elements": 16,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_541",
+      "shape": [
+        16,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 144,
+      "equal_elements": 144,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_542",
+      "shape": [
+        16
+      ],
+      "dtype": "int32",
+      "elements": 16,
+      "equal_elements": 16,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_544",
+      "shape": [
+        8,
+        16,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 128,
+      "equal_elements": 128,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_545",
+      "shape": [
+        8
+      ],
+      "dtype": "int32",
+      "elements": 8,
+      "equal_elements": 8,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_547",
+      "shape": [
+        48,
+        8,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 384,
+      "equal_elements": 384,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_548",
+      "shape": [
+        48
+      ],
+      "dtype": "int32",
+      "elements": 48,
+      "equal_elements": 48,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_550",
+      "shape": [
+        48,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 432,
+      "equal_elements": 432,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_551",
+      "shape": [
+        48
+      ],
+      "dtype": "int32",
+      "elements": 48,
+      "equal_elements": 48,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_553",
+      "shape": [
+        16,
+        48,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 768,
+      "equal_elements": 768,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_554",
+      "shape": [
+        16
+      ],
+      "dtype": "int32",
+      "elements": 16,
+      "equal_elements": 16,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_556",
+      "shape": [
+        96,
+        16,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 1536,
+      "equal_elements": 1536,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_557",
+      "shape": [
+        96
+      ],
+      "dtype": "int32",
+      "elements": 96,
+      "equal_elements": 96,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_559",
+      "shape": [
+        96,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 864,
+      "equal_elements": 864,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_560",
+      "shape": [
+        96
+      ],
+      "dtype": "int32",
+      "elements": 96,
+      "equal_elements": 96,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_562",
+      "shape": [
+        16,
+        96,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 1536,
+      "equal_elements": 1536,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_563",
+      "shape": [
+        16
+      ],
+      "dtype": "int32",
+      "elements": 16,
+      "equal_elements": 16,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_565",
+      "shape": [
+        96,
+        16,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 1536,
+      "equal_elements": 1536,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_566",
+      "shape": [
+        96
+      ],
+      "dtype": "int32",
+      "elements": 96,
+      "equal_elements": 96,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_568",
+      "shape": [
+        96,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 864,
+      "equal_elements": 864,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_569",
+      "shape": [
+        96
+      ],
+      "dtype": "int32",
+      "elements": 96,
+      "equal_elements": 96,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_571",
+      "shape": [
+        16,
+        96,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 1536,
+      "equal_elements": 1536,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_572",
+      "shape": [
+        16
+      ],
+      "dtype": "int32",
+      "elements": 16,
+      "equal_elements": 16,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_574",
+      "shape": [
+        96,
+        16,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 1536,
+      "equal_elements": 1536,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_575",
+      "shape": [
+        96
+      ],
+      "dtype": "int32",
+      "elements": 96,
+      "equal_elements": 96,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_577",
+      "shape": [
+        96,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 864,
+      "equal_elements": 864,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_578",
+      "shape": [
+        96
+      ],
+      "dtype": "int32",
+      "elements": 96,
+      "equal_elements": 96,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_580",
+      "shape": [
+        16,
+        96,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 1536,
+      "equal_elements": 1536,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_581",
+      "shape": [
+        16
+      ],
+      "dtype": "int32",
+      "elements": 16,
+      "equal_elements": 16,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_583",
+      "shape": [
+        96,
+        16,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 1536,
+      "equal_elements": 1536,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_584",
+      "shape": [
+        96
+      ],
+      "dtype": "int32",
+      "elements": 96,
+      "equal_elements": 96,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_586",
+      "shape": [
+        96,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 864,
+      "equal_elements": 864,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_587",
+      "shape": [
+        96
+      ],
+      "dtype": "int32",
+      "elements": 96,
+      "equal_elements": 96,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_589",
+      "shape": [
+        16,
+        96,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 1536,
+      "equal_elements": 1536,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_590",
+      "shape": [
+        16
+      ],
+      "dtype": "int32",
+      "elements": 16,
+      "equal_elements": 16,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_592",
+      "shape": [
+        96,
+        16,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 1536,
+      "equal_elements": 1536,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_593",
+      "shape": [
+        96
+      ],
+      "dtype": "int32",
+      "elements": 96,
+      "equal_elements": 96,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_595",
+      "shape": [
+        96,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 864,
+      "equal_elements": 864,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_596",
+      "shape": [
+        96
+      ],
+      "dtype": "int32",
+      "elements": 96,
+      "equal_elements": 96,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_598",
+      "shape": [
+        32,
+        96,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 3072,
+      "equal_elements": 3072,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_599",
+      "shape": [
+        32
+      ],
+      "dtype": "int32",
+      "elements": 32,
+      "equal_elements": 32,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_601",
+      "shape": [
+        192,
+        32,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 6144,
+      "equal_elements": 6144,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_602",
+      "shape": [
+        192
+      ],
+      "dtype": "int32",
+      "elements": 192,
+      "equal_elements": 192,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_604",
+      "shape": [
+        192,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 1728,
+      "equal_elements": 1728,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_605",
+      "shape": [
+        192
+      ],
+      "dtype": "int32",
+      "elements": 192,
+      "equal_elements": 192,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_607",
+      "shape": [
+        32,
+        192,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 6144,
+      "equal_elements": 6144,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_608",
+      "shape": [
+        32
+      ],
+      "dtype": "int32",
+      "elements": 32,
+      "equal_elements": 32,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_610",
+      "shape": [
+        192,
+        32,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 6144,
+      "equal_elements": 6144,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_611",
+      "shape": [
+        192
+      ],
+      "dtype": "int32",
+      "elements": 192,
+      "equal_elements": 192,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_613",
+      "shape": [
+        192,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 1728,
+      "equal_elements": 1728,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_614",
+      "shape": [
+        192
+      ],
+      "dtype": "int32",
+      "elements": 192,
+      "equal_elements": 192,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_616",
+      "shape": [
+        32,
+        192,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 6144,
+      "equal_elements": 6144,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_617",
+      "shape": [
+        32
+      ],
+      "dtype": "int32",
+      "elements": 32,
+      "equal_elements": 32,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_619",
+      "shape": [
+        192,
+        32,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 6144,
+      "equal_elements": 6144,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_620",
+      "shape": [
+        192
+      ],
+      "dtype": "int32",
+      "elements": 192,
+      "equal_elements": 192,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_622",
+      "shape": [
+        192,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 1728,
+      "equal_elements": 1728,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_623",
+      "shape": [
+        192
+      ],
+      "dtype": "int32",
+      "elements": 192,
+      "equal_elements": 192,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_625",
+      "shape": [
+        32,
+        192,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 6144,
+      "equal_elements": 6144,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_626",
+      "shape": [
+        32
+      ],
+      "dtype": "int32",
+      "elements": 32,
+      "equal_elements": 32,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_628",
+      "shape": [
+        192,
+        32,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 6144,
+      "equal_elements": 6144,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_629",
+      "shape": [
+        192
+      ],
+      "dtype": "int32",
+      "elements": 192,
+      "equal_elements": 192,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_631",
+      "shape": [
+        192,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 1728,
+      "equal_elements": 1728,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_632",
+      "shape": [
+        192
+      ],
+      "dtype": "int32",
+      "elements": 192,
+      "equal_elements": 192,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_634",
+      "shape": [
+        48,
+        192,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 9216,
+      "equal_elements": 9216,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_635",
+      "shape": [
+        48
+      ],
+      "dtype": "int32",
+      "elements": 48,
+      "equal_elements": 48,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_637",
+      "shape": [
+        288,
+        48,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 13824,
+      "equal_elements": 13824,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_638",
+      "shape": [
+        288
+      ],
+      "dtype": "int32",
+      "elements": 288,
+      "equal_elements": 288,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_640",
+      "shape": [
+        288,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 2592,
+      "equal_elements": 2592,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_641",
+      "shape": [
+        288
+      ],
+      "dtype": "int32",
+      "elements": 288,
+      "equal_elements": 288,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_643",
+      "shape": [
+        48,
+        288,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 13824,
+      "equal_elements": 13824,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_644",
+      "shape": [
+        48
+      ],
+      "dtype": "int32",
+      "elements": 48,
+      "equal_elements": 48,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_646",
+      "shape": [
+        288,
+        48,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 13824,
+      "equal_elements": 13824,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_647",
+      "shape": [
+        288
+      ],
+      "dtype": "int32",
+      "elements": 288,
+      "equal_elements": 288,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_649",
+      "shape": [
+        288,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 2592,
+      "equal_elements": 2592,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_650",
+      "shape": [
+        288
+      ],
+      "dtype": "int32",
+      "elements": 288,
+      "equal_elements": 288,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_652",
+      "shape": [
+        48,
+        288,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 13824,
+      "equal_elements": 13824,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_653",
+      "shape": [
+        48
+      ],
+      "dtype": "int32",
+      "elements": 48,
+      "equal_elements": 48,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_655",
+      "shape": [
+        288,
+        48,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 13824,
+      "equal_elements": 13824,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_656",
+      "shape": [
+        288
+      ],
+      "dtype": "int32",
+      "elements": 288,
+      "equal_elements": 288,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_658",
+      "shape": [
+        288,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 2592,
+      "equal_elements": 2592,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_659",
+      "shape": [
+        288
+      ],
+      "dtype": "int32",
+      "elements": 288,
+      "equal_elements": 288,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_661",
+      "shape": [
+        80,
+        288,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 23040,
+      "equal_elements": 23040,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_662",
+      "shape": [
+        80
+      ],
+      "dtype": "int32",
+      "elements": 80,
+      "equal_elements": 80,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_664",
+      "shape": [
+        480,
+        80,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 38400,
+      "equal_elements": 38400,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_665",
+      "shape": [
+        480
+      ],
+      "dtype": "int32",
+      "elements": 480,
+      "equal_elements": 480,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_667",
+      "shape": [
+        480,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 4320,
+      "equal_elements": 4320,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_668",
+      "shape": [
+        480
+      ],
+      "dtype": "int32",
+      "elements": 480,
+      "equal_elements": 480,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_670",
+      "shape": [
+        80,
+        480,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 38400,
+      "equal_elements": 38400,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_671",
+      "shape": [
+        80
+      ],
+      "dtype": "int32",
+      "elements": 80,
+      "equal_elements": 80,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_673",
+      "shape": [
+        480,
+        80,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 38400,
+      "equal_elements": 38400,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_674",
+      "shape": [
+        480
+      ],
+      "dtype": "int32",
+      "elements": 480,
+      "equal_elements": 480,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_676",
+      "shape": [
+        480,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 4320,
+      "equal_elements": 4320,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_677",
+      "shape": [
+        480
+      ],
+      "dtype": "int32",
+      "elements": 480,
+      "equal_elements": 480,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_679",
+      "shape": [
+        80,
+        480,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 38400,
+      "equal_elements": 38400,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_680",
+      "shape": [
+        80
+      ],
+      "dtype": "int32",
+      "elements": 80,
+      "equal_elements": 80,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_682",
+      "shape": [
+        480,
+        80,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 38400,
+      "equal_elements": 38400,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_683",
+      "shape": [
+        480
+      ],
+      "dtype": "int32",
+      "elements": 480,
+      "equal_elements": 480,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_685",
+      "shape": [
+        480,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "elements": 4320,
+      "equal_elements": 4320,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_686",
+      "shape": [
+        480
+      ],
+      "dtype": "int32",
+      "elements": 480,
+      "equal_elements": 480,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_688",
+      "shape": [
+        160,
+        480,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 76800,
+      "equal_elements": 76800,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_689",
+      "shape": [
+        160
+      ],
+      "dtype": "int32",
+      "elements": 160,
+      "equal_elements": 160,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_691",
+      "shape": [
+        1280,
+        160,
+        1,
+        1
+      ],
+      "dtype": "int8",
+      "elements": 204800,
+      "equal_elements": 204800,
+      "max_quantized_code_difference": 0
+    },
+    {
+      "tensor": "onnx::Conv_692",
+      "shape": [
+        1280
+      ],
+      "dtype": "int32",
+      "elements": 1280,
+      "equal_elements": 1280,
+      "max_quantized_code_difference": 0
+    }
+  ]
+}

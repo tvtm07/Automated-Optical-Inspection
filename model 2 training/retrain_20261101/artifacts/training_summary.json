@@ -1,0 +1,7 @@
+{
+  "best_epoch": 30,
+  "epochs_run": 40,
+  "total_seconds": 275.7545663000001,
+  "best_validation_balanced_accuracy_at_0_5": 0.9131293141360255,
+  "best_validation_auc": 0.9679949266079021
+}

@@ -1,0 +1,45 @@
+# Eclipse/STM32CubeIDE workspace metadata and build output - never source.
+.metadata/
+Application/**/.metadata/
+Application/**/STM32CubeIDE/.settings/
+Application/**/STM32CubeIDE/Debug/
+Application/**/STM32CubeIDE/Release/
+*.launch
+_ide_workspace/
+
+# Scratch/log files generated while testing the USB dev link (Tools/pc_send_webcam.py).
+pc_send_log.txt
+uart.log
+.uart_validation/
+
+# ST Edge AI compiler scratch / workspace - regenerable from the .onnx + the
+# generate-*.sh scripts. Large (tens of MB). The COMPILED networks that the
+# firmware actually links (Model/STM32N6570-DK/, Model/cls/) are committed.
+Model/st_ai_output/
+Model/st_ai_output_cls/
+Model/st_ai_ws/
+
+# A different board's example tree, not part of the AOI firmware (~250 MB).
+Application/NUCLEO-N657X0-Q/
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+
+# Phase 4: build artifacts (the generated makefiles ARE tracked, objects are not)
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.map
+*.bin
+*.hex
+*.list
+!objects.list
+uart.log
+
+# tools/: regenerated analysis outputs, and board dumps taken with swd_dump.py
+tools/*.json
+tools/__pycache__/
+dump/

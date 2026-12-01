@@ -1,0 +1,90 @@
+{
+  "model2_float.onnx": {
+    "bytes": 2762131,
+    "sha256": "c1501ee86b3d63e5ef118ee7661d53b13aa558e457614d33ffbd0857ebcd572c"
+  },
+  "model2_best_state_dict.pt": {
+    "bytes": 2933707,
+    "sha256": "ccfa1a2860bb87f6436debe9eb8f5c16c49ee8090182d687e70135f7aeaf28aa"
+  },
+  "model2_checkpoint.pt": {
+    "bytes": 2934731,
+    "sha256": "fa616da8a3ad50cc950417aaf8c2bd254fce0075845fa0838758d4fc06bd3b2d"
+  },
+  "calibration_data.npz": {
+    "bytes": 9595416,
+    "sha256": "d8fa66c1046e25dde959345b5cfa7e8e4566796193fde88abe5c33dec078d84d"
+  },
+  "calibration_input_only.npz": {
+    "bytes": 9595108,
+    "sha256": "fd640bc8d2bd55a8b08c19766143af0c7886cec69cd60e7463939d709d6e4c34"
+  },
+  "test_data.npz": {
+    "bytes": 44387961,
+    "sha256": "b94ed3b49471443fbae9834dfc1e25fb5d64d29b7def1924cd139abd9987397b"
+  },
+  "validation_test_64.npz": {
+    "bytes": 2379156,
+    "sha256": "68fdeb6d4dad7e3a505a17275fdc8bef20855a966297f726da52d6451abbcac9"
+  },
+  "golden_io.npz": {
+    "bytes": 586281,
+    "sha256": "b6d1a4cb93150c6afa2eac23ad490db92468bfe19ca7e4e83dec7bfd2d090b90"
+  },
+  "annotations_audit.csv": {
+    "bytes": 1942232,
+    "sha256": "500a77bd5b9f87529535dffefe8cd1149f5c24f307a28d8b60af3ab96088a4c4"
+  },
+  "train.csv": {
+    "bytes": 1390509,
+    "sha256": "63ca01489c48b9c9af929bcb9cc42c4d3edc3a235e971dd9f91da9c3ed1406d7"
+  },
+  "val.csv": {
+    "bytes": 273364,
+    "sha256": "81d20b6ea330135114ed259d06f61655335f742678d0d502031dd92fbddcfde4"
+  },
+  "test.csv": {
+    "bytes": 274899,
+    "sha256": "635f1fb14b3866ce39857d1e129794c362b0236ed7fb3802aeaf337b241462b4"
+  },
+  "evaluation.json": {
+    "bytes": 5686,
+    "sha256": "db1f980b1ec3982b150eedbd8f30352deee2da433a9b4d77186cdd25c0ada91e"
+  },
+  "deployment_contract.json": {
+    "bytes": 1276,
+    "sha256": "16fefb06300ba289aa8352b66da623fdc234a6160de1463fdebc793fce579a51"
+  },
+  "training_config.json": {
+    "bytes": 1905,
+    "sha256": "e0ec21a56e01cfc6e2d4a3b89bd448a128622526f805890903d052acaf33075f"
+  },
+  "firmware_preprocessing_check.json": {
+    "bytes": 8749,
+    "sha256": "06821ad5a1df42aaec98b9f8542dc9ddc818109af15bb0387500f6ef7b8c0b59"
+  },
+  "xlsx_comparison.json": {
+    "bytes": 277,
+    "sha256": "a182ad991416a444bd64277cc654cdb2354f815cbc76dfd3d53bb1289d5c9665"
+  },
+  "../train.py": {
+    "bytes": 21404,
+    "sha256": "cf46680b9405e3f409a6cd630f6f6903bef3f0ce7a8310a71c53e59c9dc07d54"
+  },
+  "../export_model.py": {
+    "bytes": 12668,
+    "sha256": "1363be0b3b1124087d9acd4044007b4422a5affb03541be6c49cce17d502356e"
+  },
+  "../predict_pad.py": {
+    "bytes": 1390,
+    "sha256": "7c0aac70003b00235c7f7af7e15e4919588aea78b649db26d9d12c1f90ffa789"
+  },
+  "../BAO_CAO_TRAIN_MODEL2.md": {
+    "bytes": 12494,
+    "sha256": "0358b1f27cf0854ba1a486e0f248346ea7aa7eea0c4b6bc7d6479b78eac21626"
+  },
+  "../requirements-training.txt": {
+    "bytes": 301,
+    "sha256": "0471d5851074a07ed0289b11482004506f0e145f4dfccb0774e35b1edadaca7e"
+  }
+}

@@ -1,0 +1,3 @@
+[submodule "STM32Cube_FW_N6"]
+	path = Phase4_AOI_BanGiao/Phase4_AOI_BanGiao/SourceCode/STM32Cube_FW_N6
+	url = https://github.com/STMicroelectronics/STM32CubeN6.git

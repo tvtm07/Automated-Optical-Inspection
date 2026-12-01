@@ -1,0 +1,12 @@
+{
+  "application_flash_address": "0x70100000",
+  "load_address": "0x34000400",
+  "entry_point": "0x34029AA1",
+  "header_bytes": 576,
+  "signed_size_bytes": 618752,
+  "payload_offset_bytes": 1024,
+  "alignment_padding_bytes": 448,
+  "fsbl_image_copy_address": "0x34000000",
+  "signed_sha256": "006700e5a77a097e26f5ee9df777ce6069c8c1f78bf886d3d71870e24180e627",
+  "payload_sha256": "54e8ae5e0efdf7cd0a84fd53f390e362fdb7f3245e132325cdcfcc8e5886d72f"
+}

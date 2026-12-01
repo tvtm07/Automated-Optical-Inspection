@@ -1,0 +1,22 @@
+{
+  "build.log": "a1a2bc72c16fa9c073381750ce94b16f5c50a9887c4870b93eaee06b34130f56",
+  "compiler_warnings.log": "799a6f976bdd4e4d64ccc11699e95647390fe7e9528ed73e40ed7846623e5c5e",
+  "flash_aoi_model2.ps1.reference.txt": "ad797f66ffab9f2ae14561a7af896e0d5e5670099db7301506fa29fad17054b4",
+  "golden_model2_int8_io.npz": "f4c830c7df71d1a5c26422114e6a818edfa78aab98808b1b0331bcb4ec8ae18c",
+  "installation_record_20261120.json": "9e51edf4251533024c0157b9f7802f7943ef3c4d0b77339d43a5d73dbcca8e80",
+  "manifest.json": "842eaed727331bd269fbfbaf85d9e2092f51f0c7cc8abea96d81f42de7ce2b19",
+  "model2_integration.json": "3f87c3bccc671276770947e2552ba18322046a80c092cc55a639e738d6f33d68",
+  "model2_weights.bin": "ec445ed4b93efe74a628aed951a1c9c001043d1c5a5d7c0e0bb55d6af31fb2c7",
+  "native_test_predictions.csv": "2d508227cf34fcd54206e2f8a9db94ff4a295bf486fff2528dbeb01e9832058c",
+  "native_validation.json": "6431709b4f3b77034e96552dc336aafbe7f8739e7d429db6e94a3a2d39656079",
+  "native_val_predictions.csv": "7e34b50c3d189abfc0c4af7863a703b60771f62bccd4ddffdb205bb0371ee1e3",
+  "offline_flash_script_test.json": "7b699ac1f8cbd1a07d9f8a3ba4e40dde911967b064ea08a0e182a3e323d018b0",
+  "README.md": "53ad6a0f3a6cfc1ad893bd313520e554ee69644ab46213290f3e40c6bc64cf9e",
+  "uart_injection.bin": "bcc765a2e59fcdb7b930708e0d5ea23cee4aecde3d8f6103102caeb171ba6ecf",
+  "uart_injection.elf": "f618f732ec674ead383e97412a83ce736dceaeb32b95c98b56e1dd3d83579824",
+  "uart_injection_sign.bin": "11d18537da6d72b630e66e5f0afae9fcaed62fc3579e7cbd5bf4f90cb0f33664",
+  "hardware_test_20261120/AOI_Model2_Coldboot_20261120.json": "caffdc62bfb05e2e8fcb679c4888d6fe17501c1771851e02700bae056d0ce6d7",
+  "hardware_test_20261120/AOI_Model2_Coldboot_20261120.log": "6848352f0ae0876f60f5722f2dc85dca243e011207feb3fb32b18fbb96fe76e7",
+  "hardware_test_20261120/AOI_Model2_Image_Test_20261120.json": "7904462fed57b54c43ea5374ef7f15fd53bf650a57eb8b0ad0f8957d697aaaf9",
+  "hardware_test_20261120/AOI_Model2_Image_Test_20261120.log": "43c609bb11a7c6dce8ebdf850c1e557c5f7287705526868ca4d2dd20a23b7728"
+}

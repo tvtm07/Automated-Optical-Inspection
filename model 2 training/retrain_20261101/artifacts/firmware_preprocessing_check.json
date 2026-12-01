@@ -1,0 +1,337 @@
+﻿{
+  "passed": true,
+  "sample_count": 65,
+  "reference": "Unmodified actual firmware aoi_model2.c compiled with GCC -O2 into DLL",
+  "old_input_scale": 0.0486976616084576,
+  "old_input_zero_point": -20,
+  "note": "Only tests preprocessing equivalence, not new INT8 quantization parameters or ARM floating point exactness",
+  "max_int8_difference": 1,
+  "max_different_fraction": 0.025980631510416668,
+  "samples": [
+    {
+      "file": "img_0000_pad01.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.004923502604166667
+    },
+    {
+      "file": "img_0006_pad01.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.00010172526041666667
+    },
+    {
+      "file": "img_0012_pad02.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.025980631510416668
+    },
+    {
+      "file": "img_0018_pad02.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0016682942708333333
+    },
+    {
+      "file": "img_0024_pad02.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.005045572916666667
+    },
+    {
+      "file": "img_0030_pad02.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0036_pad02.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0013834635416666667
+    },
+    {
+      "file": "img_0042_pad02.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0029296875
+    },
+    {
+      "file": "img_0048_pad02.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0054_pad02.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0060_pad02.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0066_pad02.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.00054931640625
+    },
+    {
+      "file": "img_0072_pad02.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.00494384765625
+    },
+    {
+      "file": "img_0078_pad02.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0084_pad02.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.00164794921875
+    },
+    {
+      "file": "img_0090_pad02.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0096_pad04.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0102_pad07.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.00018310546875
+    },
+    {
+      "file": "img_0108_pad07.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0114_pad07.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.004435221354166667
+    },
+    {
+      "file": "img_0120_pad07.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0126_pad07.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0038248697916666665
+    },
+    {
+      "file": "img_0132_pad07.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0138_pad07.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0026448567708333335
+    },
+    {
+      "file": "img_0144_pad07.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0004679361979166667
+    },
+    {
+      "file": "img_0150_pad07.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0003255208333333333
+    },
+    {
+      "file": "img_0156_pad08.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0162_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0079345703125
+    },
+    {
+      "file": "img_0168_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.012797037760416666
+    },
+    {
+      "file": "img_0174_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.00616455078125
+    },
+    {
+      "file": "img_0180_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.00018310546875
+    },
+    {
+      "file": "img_0186_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0028076171875
+    },
+    {
+      "file": "img_0192_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.011250813802083334
+    },
+    {
+      "file": "img_0198_pad08.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0204_pad08.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0210_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0032552083333333335
+    },
+    {
+      "file": "img_0216_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.000244140625
+    },
+    {
+      "file": "img_0222_pad08.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0228_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.004597981770833333
+    },
+    {
+      "file": "img_0234_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.00030517578125
+    },
+    {
+      "file": "img_0240_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0014241536458333333
+    },
+    {
+      "file": "img_0246_pad08.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0252_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0003662109375
+    },
+    {
+      "file": "img_0258_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.00010172526041666667
+    },
+    {
+      "file": "img_0264_pad08.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0270_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0008138020833333334
+    },
+    {
+      "file": "img_0276_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.005594889322916667
+    },
+    {
+      "file": "img_0282_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0002644856770833333
+    },
+    {
+      "file": "img_0288_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.005533854166666667
+    },
+    {
+      "file": "img_0294_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.00067138671875
+    },
+    {
+      "file": "img_0300_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0005086263020833334
+    },
+    {
+      "file": "img_0306_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.00048828125
+    },
+    {
+      "file": "img_0312_pad08.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0318_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0001220703125
+    },
+    {
+      "file": "img_0324_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0005086263020833334
+    },
+    {
+      "file": "img_0330_pad08.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0336_pad08.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0342_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0017496744791666667
+    },
+    {
+      "file": "img_0348_pad08.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0354_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0017903645833333333
+    },
+    {
+      "file": "img_0360_pad08.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0366_pad08.jpg",
+      "max_int8_difference": 1,
+      "different_fraction": 0.0031331380208333335
+    },
+    {
+      "file": "img_0372_pad08.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0378_pad10.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    },
+    {
+      "file": "img_0384_pad12.jpg",
+      "max_int8_difference": 0,
+      "different_fraction": 0.0
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "image": "C:\\Users\\Admin\\Desktop\\AOI Project\\AOI\\Phase4_AOI_BanGiao\\Phase4_AOI_BanGiao\\SourceCode\\anh_test.jpg",
+  "image_bytes": 6220800,
+  "serial_port": "COM5",
+  "elapsed_seconds": 75.7,
+  "pads_located": 21,
+  "threshold": 0.72,
+  "ng_count": 3,
+  "good_count": 18,
+  "model1_ms": 266,
+  "model2_ms": 201,
+  "scope": "One-image UART/geometry/NPU/LCD pipeline functional smoke test after NOR boot; not a full accuracy benchmark",
+  "log": "C:\\Users\\Admin\\AppData\\Local\\Temp\\AOI_Model2_Image_Test_20261120.log"
+}

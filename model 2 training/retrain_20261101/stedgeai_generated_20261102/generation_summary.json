@@ -1,0 +1,74 @@
+{
+  "status": "generated_and_all_C_units_cross_compiled",
+  "run_directory": "D:\\AOI_Training_Runtime\\model2_codegen\\20261102_104253",
+  "compiler": "ST Edge AI Core 4.1.0-20732 / STM32CubeAI 12.1.0-RC9 / Neural-ART 1.1.5-11",
+  "source_onnx_sha256": "7eef0239c3191bfa33288024af9cc1c1985a9fc77e8fc1915a4fe4378d371c50",
+  "package_sha256": "fc2219f45e78b308c36871c1a4ecb804d96c1ff6f6958059399d03fd0e150c90",
+  "input": {
+    "name": "Input_2_out_0",
+    "shape": [
+      1,
+      3,
+      128,
+      128
+    ],
+    "nb-elem": 49152,
+    "size-bytes": 49152,
+    "data-format": {
+      "type": "S8",
+      "bit-size": 8,
+      "c-type": "int8_t",
+      "scale": [
+        0.0411600061
+      ],
+      "zero": [
+        -52
+      ]
+    }
+  },
+  "output": {
+    "name": "Quantize_250_out_0",
+    "shape": [
+      1,
+      2
+    ],
+    "nb-elem": 2,
+    "size-bytes": 2,
+    "data-format": {
+      "type": "S8",
+      "bit-size": 8,
+      "c-type": "int8_t",
+      "scale": [
+        0.0263624564
+      ],
+      "zero": [
+        -2
+      ]
+    }
+  },
+  "weights_bytes": 696960,
+  "weights_crc32": "701CA5D3",
+  "mempools": [
+    {
+      "name": "npuRAM5",
+      "initializer": null,
+      "addr": "0x342e0000",
+      "rights": "read/write",
+      "size": 262144,
+      "npu-cacheable": false
+    },
+    {
+      "name": "octoFlash",
+      "initializer": "generated/network_cls_atonbuf.xSPI2.raw",
+      "addr": "0x71000000",
+      "rights": "read-only",
+      "size": 696960,
+      "npu-cacheable": true
+    }
+  ],
+  "compiled_C_units": 23,
+  "hardware_epochs": 54,
+  "software_epochs": 0,
+  "hardware_tested": false,
+  "AOI_firmware_modified": false
+}

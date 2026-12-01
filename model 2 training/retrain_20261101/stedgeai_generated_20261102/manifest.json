@@ -1,0 +1,726 @@
+{
+  "compiler_version.txt": {
+    "bytes": 136,
+    "sha256": "a177d59e3710c766d3765385c7910f26ce534efd7c9623105a01ecc947b950d1"
+  },
+  "generation.log": {
+    "bytes": 36142,
+    "sha256": "2c03082a7cde333adf67dff9aa110c848f375ff9fc6faa4931bc3e9f2a4f511c"
+  },
+  "generation_command.json": {
+    "bytes": 1351,
+    "sha256": "42ce483378a52822a20fa7a6d70b77e64207ff6c29fde51a094ea1c3f07cb4e7"
+  },
+  "generation_summary.json": {
+    "bytes": 1722,
+    "sha256": "cae2c4e00cacc45855e6d19172605fe7290df2618cea870df8734d4825fecb69"
+  },
+  "network_cls_c_info.json": {
+    "bytes": 893564,
+    "sha256": "247ed3a911d648347d0bafe382b4df1c4fb6973f8b1ab74607202b362d2daf14"
+  },
+  "network_cls_generate_report.txt": {
+    "bytes": 66751,
+    "sha256": "ecbd412370bad0a932c9173a6d1e77c48480372eed1f9df7f18f51bef9aa72e0"
+  },
+  "README.md": {
+    "bytes": 4029,
+    "sha256": "d0f773312d62570d18dc6d45af94b2f6066684bea318cfd689e551014907a57f"
+  },
+  "stai_4_1_0_20732_stm32n6_model2_int8.zip": {
+    "bytes": 1951999,
+    "sha256": "fc2219f45e78b308c36871c1a4ecb804d96c1ff6f6958059399d03fd0e150c90"
+  },
+  "package/app_build_info.json": {
+    "bytes": 3893,
+    "sha256": "1e945fa18a228f88edff6ba3403b672a6f6c74f3994482a6eda1e38c58b5320f"
+  },
+  "package/LICENSE.txt": {
+    "bytes": 4900,
+    "sha256": "a6ebfa9a25811386825d7da169e2c148624d9f6c26aaca474a420c1092dc7897"
+  },
+  "package/network_cls_c_info.json": {
+    "bytes": 893564,
+    "sha256": "247ed3a911d648347d0bafe382b4df1c4fb6973f8b1ab74607202b362d2daf14"
+  },
+  "package/network_cls_generate_report.txt": {
+    "bytes": 66751,
+    "sha256": "ecbd412370bad0a932c9173a6d1e77c48480372eed1f9df7f18f51bef9aa72e0"
+  },
+  "package/README.md": {
+    "bytes": 6538,
+    "sha256": "8594675f9f0cfd9b3e59e6d141f573d5c7e0da598bb788eca73ed6dd4e072625"
+  },
+  "package/generated/network_cls.c": {
+    "bytes": 288160,
+    "sha256": "08f61d0a9e54803a2a2d526a51b4c66a44cc539b29a1d8bda884ed24d241187f"
+  },
+  "package/generated/network_cls.h": {
+    "bytes": 1807,
+    "sha256": "0913a0c04737bcb95dbb15abf1a30c54da74587fa8f34f3f48ae0e0be988efbe"
+  },
+  "package/generated/network_cls_atonbuf.xSPI2.raw": {
+    "bytes": 696960,
+    "sha256": "ec445ed4b93efe74a628aed951a1c9c001043d1c5a5d7c0e0bb55d6af31fb2c7"
+  },
+  "package/generated/network_cls_ecblobs.h": {
+    "bytes": 317476,
+    "sha256": "0bd4e57686980d08fbe1683c68055f09eb16b806a5df275d117a9ecaf4e4d4ac"
+  },
+  "package/generated/stai_network_cls.c": {
+    "bytes": 55686,
+    "sha256": "d9649b4b34a34b9f9f1bc4b1fa3ef0568e14f08a015b32f0c00167503bdf1902"
+  },
+  "package/generated/stai_network_cls.h": {
+    "bytes": 297288,
+    "sha256": "7689eeb1db3ec77c5c1c1003161416316e7989067129f26ac203314b62a421f2"
+  },
+  "package/runtime/inc/ai_common_config.h": {
+    "bytes": 964,
+    "sha256": "9e7f2071db6900d33fa2faf8ad6e1efa23b1f10c9d87d8be31b6bd5fd9661ce4"
+  },
+  "package/runtime/inc/ai_datatypes.h": {
+    "bytes": 2283,
+    "sha256": "88ce75e1c0aebad254115725220e8296afb304d0a70c19bb04276d4ca20a2e14"
+  },
+  "package/runtime/inc/ai_datatypes_defines.h": {
+    "bytes": 6751,
+    "sha256": "f47bad225f44aa0c739b7f73651d1a99140674c6144e52e4da448a78af9325e1"
+  },
+  "package/runtime/inc/ai_datatypes_format.h": {
+    "bytes": 20022,
+    "sha256": "ec9ad8494686447f410a2ee7158ebade2838eaac180c25e86682f495a26fdea8"
+  },
+  "package/runtime/inc/ai_datatypes_internal.h": {
+    "bytes": 15194,
+    "sha256": "4fd25a24646974461f70554106703cbab965e4fba81cd681b545b90e20255e5a"
+  },
+  "package/runtime/inc/ai_layer_custom_interface.h": {
+    "bytes": 8381,
+    "sha256": "464e78499cb4740603d569f0a39f7d86bc51c4539730f95f118a1e4ad26a2bf6"
+  },
+  "package/runtime/inc/ai_lite.h": {
+    "bytes": 1801,
+    "sha256": "9a07bc9ef5d11623f37783a1df8b44f57fe906916d154f9d2de1c146f3e56d67"
+  },
+  "package/runtime/inc/ai_lite_inspect.h": {
+    "bytes": 1529,
+    "sha256": "c84725f973245b474557c13f29fb83e1c869d81d03a7e04933fc7129d58d333f"
+  },
+  "package/runtime/inc/ai_lite_interface.h": {
+    "bytes": 3880,
+    "sha256": "d57d3a735ef0d2d4e3afa7594c500e5110314f0408ebd07efa6732e0c7bd1fb9"
+  },
+  "package/runtime/inc/ai_lite_math_helpers.h": {
+    "bytes": 10192,
+    "sha256": "c21d4b2d615d0f3158ab048299e4791a0b73f1e56c1652a4ec449faa3c8402c4"
+  },
+  "package/runtime/inc/ai_math_helpers.h": {
+    "bytes": 41425,
+    "sha256": "6d80d13f56884b2550df3f9146154947e55413ba42d2f1f5ab3a2a39c682e0ee"
+  },
+  "package/runtime/inc/ai_platform.h": {
+    "bytes": 34551,
+    "sha256": "d520ec8f36ae573d7d54d0569cee72b09cd656cc1533533eec75cf710f5591ec"
+  },
+  "package/runtime/inc/ai_platform_hsp.h": {
+    "bytes": 1258,
+    "sha256": "4bb311cfd7bf3b7cf3a32c57d14a7b6b505fbc5c81453a5b5d781185e843cee9"
+  },
+  "package/runtime/inc/ai_platform_interface.h": {
+    "bytes": 39635,
+    "sha256": "7273063b882bfb6440b5e0508945bfe61111b5074cf36cfa76cb6eca3e7fa5c2"
+  },
+  "package/runtime/inc/core_assert.h": {
+    "bytes": 1202,
+    "sha256": "f07d12f37731d9c251377a20d7716fdb28ba091ec44fcc89bf483002ff8381bb"
+  },
+  "package/runtime/inc/core_common.h": {
+    "bytes": 9939,
+    "sha256": "76fc644a415031bf683d817a1399c0b5880a0acf26cc6829bb5b1c790fedba1f"
+  },
+  "package/runtime/inc/core_convert.h": {
+    "bytes": 7474,
+    "sha256": "c558f3ec61b4ebfdbe4b52a3fd323e821729a8bd128368b2253866327871f6f6"
+  },
+  "package/runtime/inc/core_datatypes.h": {
+    "bytes": 1680,
+    "sha256": "97b1d8c9aa7daf5b2bd5a06e8038e20d0a1062050ba24d535e6b18c8304f2ecf"
+  },
+  "package/runtime/inc/core_log.h": {
+    "bytes": 5211,
+    "sha256": "c79af36533d2213ef01efead2fbf379adc715bc051b67df048f9cb6c70850979"
+  },
+  "package/runtime/inc/core_net_inspect.h": {
+    "bytes": 3718,
+    "sha256": "6354fe7dc31afd339c2390dd9462e8302384e4f4418445d6597ed503505cf2dd"
+  },
+  "package/runtime/inc/core_net_inspect_interface.h": {
+    "bytes": 4702,
+    "sha256": "0a168cd8e7eb56c557c40b169fa5ca672f589c6b505368ffc5728c72d409ca0a"
+  },
+  "package/runtime/inc/core_private.h": {
+    "bytes": 13483,
+    "sha256": "fbad50c71d506fb1f6667e7568540874a68b890c470a409d98467316812a8e33"
+  },
+  "package/runtime/inc/datatypes_network.h": {
+    "bytes": 1612,
+    "sha256": "3a00d75108ed23523dfe6025090c0d2339d332c29b3ae4fd0a5ef0235b403cb8"
+  },
+  "package/runtime/inc/formats_list.h": {
+    "bytes": 4190,
+    "sha256": "9846e0b71f70cf90cf462a3b1e2c25efb8745daa8cf374e303ea84c4af43bb28"
+  },
+  "package/runtime/inc/layers.h": {
+    "bytes": 2600,
+    "sha256": "6fd923a1e7b0a3aaabe73106a4434d9962a0726b89b3e97a225b3d68b60e31f7"
+  },
+  "package/runtime/inc/layers_argminmax.h": {
+    "bytes": 1603,
+    "sha256": "eed0f876b211ca22e23a3e8e35390bf42341d3725563d462c7a72487f049b3be"
+  },
+  "package/runtime/inc/layers_avg_pool_grad.h": {
+    "bytes": 1883,
+    "sha256": "3faad81d50a4d71ce2ffbdd46c7331e615beb678303ae0f79b0455e26431a67a"
+  },
+  "package/runtime/inc/layers_common.h": {
+    "bytes": 10381,
+    "sha256": "03f07a7e45a9149f4f599f183138a8d5d72f064fadae0637785dfde0574d8e65"
+  },
+  "package/runtime/inc/layers_concat_split_training.h": {
+    "bytes": 2198,
+    "sha256": "939d2580664ce479365b002454ac76b4301a34d2102c77e14f0d4a769e4b1141"
+  },
+  "package/runtime/inc/layers_conv2d.h": {
+    "bytes": 27412,
+    "sha256": "89b5c4e91ae249cba16694445f7c34f6cd6a2727ea4e94af23d7c9b3a8332b0b"
+  },
+  "package/runtime/inc/layers_conv2d_dqnn.h": {
+    "bytes": 17926,
+    "sha256": "ca42f838bd91b5d74222b7030abfacd795191da7195ffc3275a4446c625bf818"
+  },
+  "package/runtime/inc/layers_conv2d_odl.h": {
+    "bytes": 3523,
+    "sha256": "e51e70f92355b3c0233a95604bed1c5ffb82a0196f89cdf76a8b672a02ec433d"
+  },
+  "package/runtime/inc/layers_custom.h": {
+    "bytes": 1149,
+    "sha256": "3976eedeb9baf05d1430b8a1127aceaaea98c53bef871f01a3ca5156eff52a06"
+  },
+  "package/runtime/inc/layers_dense.h": {
+    "bytes": 2994,
+    "sha256": "90e0f66242762c1407263786876478d13b5165b0416cd28becd90c38eecb90ee"
+  },
+  "package/runtime/inc/layers_dense_dqnn.h": {
+    "bytes": 14440,
+    "sha256": "87fe3cc924f4a5ff448900669a66462f023bcecbd08145276fdda29767ea7874"
+  },
+  "package/runtime/inc/layers_formats_converters.h": {
+    "bytes": 1783,
+    "sha256": "c6cd81385b79b6285617bc94301daafea80698903aa1fb209564f39773bc60eb"
+  },
+  "package/runtime/inc/layers_generic.h": {
+    "bytes": 25168,
+    "sha256": "5d537d61b86c3be67346b94aa2bd11e60d1067685e77eaf76f1cc2e0c0e75f33"
+  },
+  "package/runtime/inc/layers_generic_dqnn.h": {
+    "bytes": 1487,
+    "sha256": "02da0fd344d644d18c8ac0cc7f512886d3931c371f7216ffca88873ad15badf6"
+  },
+  "package/runtime/inc/layers_in_place_accumulator.h": {
+    "bytes": 1605,
+    "sha256": "bdaed713090215521383d4a4d500492c6b9cce3fc0e54d589c68ba96c88a5c2b"
+  },
+  "package/runtime/inc/layers_leaky_relu_grad.h": {
+    "bytes": 1614,
+    "sha256": "5ced937eec27d827ab3c70935e24bbaa835a6a58ebb13ac4c60474e529701ce0"
+  },
+  "package/runtime/inc/layers_list.h": {
+    "bytes": 9718,
+    "sha256": "f2c32bc1aae47285d94f5d682dbf933a84787108017e1e416ac2a237740c5491"
+  },
+  "package/runtime/inc/layers_lite_graph.h": {
+    "bytes": 1509,
+    "sha256": "37395a56c320599e83111a2852d62127b2096413f7023d24e31db5771a0ec92f"
+  },
+  "package/runtime/inc/layers_loss_softmax_crossentropy.h": {
+    "bytes": 1682,
+    "sha256": "bb1d050a499b5df3625b1cb3f2322a2c4a7a99d17aa5b775cc5a8bda7384be44"
+  },
+  "package/runtime/inc/layers_loss_softmax_crossentropy_grad.h": {
+    "bytes": 1723,
+    "sha256": "c5ff9592c1386e709a81e98cc0ed5d09133249f9a9d4f6488300a9a21138c4e5"
+  },
+  "package/runtime/inc/layers_max_pool_grad.h": {
+    "bytes": 1877,
+    "sha256": "03b616f3649c0c3d93832407de43fe6d3cf493edb29998387e15f68014c8d838"
+  },
+  "package/runtime/inc/layers_ml.h": {
+    "bytes": 2849,
+    "sha256": "076bbb60dcc1155bb392753689a00a2ce730dea80941ccda71b6f8f55c5f0113"
+  },
+  "package/runtime/inc/layers_ml_iforest.h": {
+    "bytes": 2109,
+    "sha256": "3f9e5695ad5cd0d27b7c104ee121a52f28b2b033c7a2482673346a5a5985ba11"
+  },
+  "package/runtime/inc/layers_ml_linearclassifier.h": {
+    "bytes": 2143,
+    "sha256": "95021719f1f4be45b6eb04c9e2bfe7593d53201d041e1460c89b2288582bce45"
+  },
+  "package/runtime/inc/layers_ml_svc.h": {
+    "bytes": 2489,
+    "sha256": "82f12fb0a226862cf1e5300bd8a502544972312d16d196fb2c86e387a7901a76"
+  },
+  "package/runtime/inc/layers_ml_svmregressor.h": {
+    "bytes": 2375,
+    "sha256": "d299af68006a61b43eeedcb7a8082b77f15dc9d921d1065774d6ccd6f12af38b"
+  },
+  "package/runtime/inc/layers_ml_treeensembleclassifier.h": {
+    "bytes": 4241,
+    "sha256": "d9efafc07699b34524137495b347634a2fc73f9d82999f2413e1ec36c88a5210"
+  },
+  "package/runtime/inc/layers_ml_treeensembleregressor.h": {
+    "bytes": 1882,
+    "sha256": "9a54133186331c127be1680aa51d7549e7d409ff52975c79bb20e43cdd17fec7"
+  },
+  "package/runtime/inc/layers_nl.h": {
+    "bytes": 42532,
+    "sha256": "57aea94d4a982978c9b551432455020b41e5fd84a37f297c0b746f382d269fba"
+  },
+  "package/runtime/inc/layers_norm.h": {
+    "bytes": 6977,
+    "sha256": "b471a2e1c1148c75affcc20f840fe15b79fbd9ae44de4dc26f7e0638003931b8"
+  },
+  "package/runtime/inc/layers_pad_dqnn.h": {
+    "bytes": 1449,
+    "sha256": "c8d063a17e7da2176cafb0ae1cb643e502bace1955055b8a170b95b8975dd26b"
+  },
+  "package/runtime/inc/layers_pad_generic.h": {
+    "bytes": 1997,
+    "sha256": "88e8efef6bd6a26b00473c357a71a2a09ae867112523f0e682293319bcb050b4"
+  },
+  "package/runtime/inc/layers_pool.h": {
+    "bytes": 16598,
+    "sha256": "7a6d543018a1b062e37737f01d6ca00e8b9a4c357616648e712aa92cd973104e"
+  },
+  "package/runtime/inc/layers_pool_dqnn.h": {
+    "bytes": 1964,
+    "sha256": "5df0f43b6d5310470eb55b8efc7a4de3de1369e117d80f64ba16c70d487c7960"
+  },
+  "package/runtime/inc/layers_relu_grad.h": {
+    "bytes": 1520,
+    "sha256": "0a2f8c5efacc921f680843307cfdb76812a71f0ac2d690e8528ae1f1b6a81665"
+  },
+  "package/runtime/inc/layers_resize.h": {
+    "bytes": 2576,
+    "sha256": "adea738a5275b956ab3d5dbd4eb058fb94756a2d4c1be28c5b4add4abf778e9f"
+  },
+  "package/runtime/inc/layers_rnn.h": {
+    "bytes": 10178,
+    "sha256": "93785bfaa524ca42981e461e5e3af5247f8f8670a7bee5d56a4995fe4710c782"
+  },
+  "package/runtime/inc/layers_sigmoid_grad.h": {
+    "bytes": 1195,
+    "sha256": "8ffc88ea89df209f604e8852c8c019bb55f77c78f28563bb490523776455e45e"
+  },
+  "package/runtime/inc/layers_sm.h": {
+    "bytes": 1974,
+    "sha256": "ea35146dcd150395fc0969d24f8a22870660864afa4f0f952913a10b4739e294"
+  },
+  "package/runtime/inc/layers_tanh_grad.h": {
+    "bytes": 1171,
+    "sha256": "f074abdda882d62c3a185ed0fcc1c2322055182dd9a633b59232bc0afa99d5b4"
+  },
+  "package/runtime/inc/layers_upsample.h": {
+    "bytes": 1989,
+    "sha256": "3e507e8ea3a5c8d4c41652167cac7ee0024c58307e1eecb696996e3c8416522a"
+  },
+  "package/runtime/inc/layers_upsample_generic.h": {
+    "bytes": 1818,
+    "sha256": "849866572d69081ff3e65ff456c2760b3fdb74feab647e4909fb472a4596e398"
+  },
+  "package/runtime/inc/layers_wrappers.h": {
+    "bytes": 1260,
+    "sha256": "0e5b819730f799670f7f997ddc71553ff45f9615f0e691e24151986dc57a5fac"
+  },
+  "package/runtime/inc/lite_argminmax.h": {
+    "bytes": 2765,
+    "sha256": "ed5479bb512f344807368be1f8c35eee51ad5b704f7eb5748945e104d6160540"
+  },
+  "package/runtime/inc/lite_bn_f32.h": {
+    "bytes": 1512,
+    "sha256": "0d1a6f4fe7e6f22c244351239a4e6120787e3ab3943ec97e89071a6ca667006c"
+  },
+  "package/runtime/inc/lite_bn_integer.h": {
+    "bytes": 9299,
+    "sha256": "59c6fd72ef9b1665d5b7f313af7e05fe714284062c08aa0fb5077a763e2e3298"
+  },
+  "package/runtime/inc/lite_conv2d.h": {
+    "bytes": 29978,
+    "sha256": "afd9e77d03bb8cde62298dadaf0146fd16f6d9ba19276cc6e52a8e0e15f15f18"
+  },
+  "package/runtime/inc/lite_conv2d_dqnn.h": {
+    "bytes": 32657,
+    "sha256": "8901a26b7238dc2d92e488897fdd5b20cbd9a3a7af6f98b46a2f05974c74a844"
+  },
+  "package/runtime/inc/lite_conv2d_is16.h": {
+    "bytes": 10001,
+    "sha256": "f00925f51c0f0ddaa6d0085657cefa0cbb4533036ba9c7fbfb4cd99a6ae3bc51"
+  },
+  "package/runtime/inc/lite_conv2d_sssa8_ch.h": {
+    "bytes": 37054,
+    "sha256": "dd34f2e871fac7be7df2001a51cfe31cd06a7e88e629d0176f6fc0f181a8772a"
+  },
+  "package/runtime/inc/lite_convert_dqnn.h": {
+    "bytes": 6211,
+    "sha256": "5825449f7d08b343889060e1929926c8e3bac54ee4a951e287f362c5d53a63e0"
+  },
+  "package/runtime/inc/lite_convert_float16.h": {
+    "bytes": 3434,
+    "sha256": "d59549c2436a5935cff835a46df550b66b3147e38def6a684470b172a24176d5"
+  },
+  "package/runtime/inc/lite_dense_if32.h": {
+    "bytes": 4838,
+    "sha256": "95aebfff8ceb399e630fe8e40eba48946417de5ac9ecd7e987d106ae4c982054"
+  },
+  "package/runtime/inc/lite_dense_is1.h": {
+    "bytes": 2825,
+    "sha256": "c83bb26bd070f8cc9a09f7a8f17adfa1afb003e1d5d47e75263c8dc4d5a90a9e"
+  },
+  "package/runtime/inc/lite_dense_is16.h": {
+    "bytes": 6265,
+    "sha256": "3a57d0f02b814db0566b51b531234b32cf8eee72f738e4f6da7921c9b64b7626"
+  },
+  "package/runtime/inc/lite_dense_is1ws1.h": {
+    "bytes": 7024,
+    "sha256": "4160fffc0136b455a0db880169f309eb8f13260bd055c0caf88080b9b10f2fa9"
+  },
+  "package/runtime/inc/lite_dense_is8os1ws1.h": {
+    "bytes": 2397,
+    "sha256": "ab66aa1afea662884ad99c328b56686d59acc01737747db66e756db46b08c3b5"
+  },
+  "package/runtime/inc/lite_dense_is8os8ws8.h": {
+    "bytes": 6810,
+    "sha256": "c5f81d41bc9475e93ae33099826a243dc2ae1e3bbde577d7c66bcdcb617e0cdb"
+  },
+  "package/runtime/inc/lite_dense_ws1.h": {
+    "bytes": 6921,
+    "sha256": "8a331ee6a2b71fa7d2deb8b7b7426cb9f2db75dd3fc4127f1daef56fa14b59d6"
+  },
+  "package/runtime/inc/lite_dw.h": {
+    "bytes": 15220,
+    "sha256": "fe0224acc8037a58b053631ac2d5cb32ae2c937983a801d03ac20dcedc42f2d8"
+  },
+  "package/runtime/inc/lite_dw_dqnn.h": {
+    "bytes": 6871,
+    "sha256": "42f12d5b2fce4ce639fec36ddc20594bc26263836709eaace18f61ec0a4079ea"
+  },
+  "package/runtime/inc/lite_generic_float.h": {
+    "bytes": 8426,
+    "sha256": "9873427f63190deadf90bd9164d3685eb5c0c875fc87eb7a7be4d68375c14f95"
+  },
+  "package/runtime/inc/lite_gru_f16.h": {
+    "bytes": 2756,
+    "sha256": "dd48499362426e9cb88da68228d86245a52c296280327632ff498a2f48c003b3"
+  },
+  "package/runtime/inc/lite_gru_f32.h": {
+    "bytes": 2743,
+    "sha256": "b70ab8fd75d035d639170b433373afa7a731ac237fe1297863aee1215b6347f7"
+  },
+  "package/runtime/inc/lite_internal_apis.h": {
+    "bytes": 6442,
+    "sha256": "d1db59ee838eb0383d2d0d151a8b6dad54ceec8e18f9939e8151544fee46db3a"
+  },
+  "package/runtime/inc/lite_lstm.h": {
+    "bytes": 6012,
+    "sha256": "b8d8bce9d3537469ef0f6accef26775410fb4285b1ee59e6cdadf33c4157068f"
+  },
+  "package/runtime/inc/lite_maxpool_dqnn.h": {
+    "bytes": 8523,
+    "sha256": "426c1b0d0bb2eb379d676b4cd6614289792b74d783115b6d5af9963a6e5d6fa0"
+  },
+  "package/runtime/inc/lite_nl_generic_integer.h": {
+    "bytes": 2409,
+    "sha256": "10b407dea58b79d7928a11251333f6bf9c6c38ffa29e4753f8decedc9d23bac7"
+  },
+  "package/runtime/inc/lite_nl_list.h": {
+    "bytes": 2840,
+    "sha256": "877e538edb7903f15b785f6e8b95587dd7e389146cc0317fdddba7557b1f0724"
+  },
+  "package/runtime/inc/lite_norm_f32.h": {
+    "bytes": 1921,
+    "sha256": "7f46937233a3495cccf144e44b3808338e987c85b4cd822eee2e5c86aa91524c"
+  },
+  "package/runtime/inc/lite_operators.h": {
+    "bytes": 1710,
+    "sha256": "37078a2bd14cb2d999c5f552578fa3d2e28c78dafeb9a72eeaffd8f44ab3e635"
+  },
+  "package/runtime/inc/lite_pad_dqnn.h": {
+    "bytes": 1966,
+    "sha256": "879553e55ca4fd4d6f1ddd0ed660278743f265f010449611dc19edfcc05c5112"
+  },
+  "package/runtime/inc/lite_pad_generic.h": {
+    "bytes": 5291,
+    "sha256": "3e2bfafaa90688c42d57829b434bf5c894c2b19883b1346d5885e159307772c2"
+  },
+  "package/runtime/inc/lite_pool_f32.h": {
+    "bytes": 2915,
+    "sha256": "f7ddd74fb66404944988378978a5045cd29d333a710cf5be9a05735ca7a3f3c4"
+  },
+  "package/runtime/inc/lite_pool_is8os8.h": {
+    "bytes": 2826,
+    "sha256": "08e002fbba845250d16336a2cba378a0cc32db89d8a0ea5d68b2f8736ead36bd"
+  },
+  "package/runtime/inc/lite_pw.h": {
+    "bytes": 7621,
+    "sha256": "088474e255e65f4fb5624b6a0677ff63e2324d7f837b74443cd98286d6f499ed"
+  },
+  "package/runtime/inc/lite_pw_dqnn.h": {
+    "bytes": 5664,
+    "sha256": "d73e5c48a9906627436522abc2188425c260461a9de46f94a48989c716f1aeb0"
+  },
+  "package/runtime/inc/lite_resize.h": {
+    "bytes": 4285,
+    "sha256": "454bb51d7d7a716b9cb599def90a91187362656c189a6e6aaa4d22b0e47ca302"
+  },
+  "package/runtime/inc/lite_upsample.h": {
+    "bytes": 11319,
+    "sha256": "dc2ba4d32111299d7e16e6433fd61ec0d8345fd3eaf66b1076043a0dc5d4cc74"
+  },
+  "package/runtime/inc/lite_upsample_generic.h": {
+    "bytes": 2782,
+    "sha256": "0bb25706a0702dc79da4abdcf2b9030c346e706e9ebae81f0f1042c2a5b6f62d"
+  },
+  "package/runtime/inc/stai.h": {
+    "bytes": 16201,
+    "sha256": "b83e5f936752bdc7e7f2625f72dad207697a62566cc57ef34d31b8c8f8259a17"
+  },
+  "package/runtime/inc/stai_debug.h": {
+    "bytes": 1800,
+    "sha256": "75548f722782e4b4ece90f67d7a707c0f88ff5400fd548a686111ef000eb027d"
+  },
+  "package/runtime/inc/stai_events.h": {
+    "bytes": 1887,
+    "sha256": "a8ad4ff1eaa2cae48750a71cfa82fb445611c4321f5de91ae466b21645705359"
+  },
+  "package/runtime/inc/stai_ext.h": {
+    "bytes": 6068,
+    "sha256": "950eada059798c3fb155fe83adbb6e0ba3143ddc31c516abdef039bec6147047"
+  },
+  "package/runtime/npu/ll_aton/ec.h": {
+    "bytes": 1714,
+    "sha256": "cd8ee591aa4dd5da05a513fbae68d77e760d5ac8aa3472af122416a9b6b8068a"
+  },
+  "package/runtime/npu/ll_aton/ecloader.c": {
+    "bytes": 27665,
+    "sha256": "bf069d77bf2f605619e5c77ec4ab55e727254ace6dee3361d510062f9f387168"
+  },
+  "package/runtime/npu/ll_aton/ecloader.h": {
+    "bytes": 4161,
+    "sha256": "c83a8cbd75bad5992d893c3e187971ad205f8e18d06dcc98239fec1e031defc1"
+  },
+  "package/runtime/npu/ll_aton/ll_aton.c": {
+    "bytes": 93521,
+    "sha256": "20354e84e9d9c3eda57a3137c83b8e9be1bab06e679b55b18cfa3ca5dcf0a394"
+  },
+  "package/runtime/npu/ll_aton/ll_aton.h": {
+    "bytes": 36226,
+    "sha256": "bf70705461f19dfcdec625ce62cca3504449ae01323e708424687a3ff9161889"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_attributes.h": {
+    "bytes": 3076,
+    "sha256": "d63da1ef353c753bfd8b7b2271abf3dd7f114f8cb25219fb98d4aaeea156bae3"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_caches_interface.h": {
+    "bytes": 22155,
+    "sha256": "7f40c2d32a07a5f10b2cd950076af5326b90c72268b1ed653d89a744177d8df7"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_cipher.c": {
+    "bytes": 12022,
+    "sha256": "231c52128a01f0594794291d72da5c5549ad67cda9678f078a91546a2f678d25"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_cipher.h": {
+    "bytes": 3660,
+    "sha256": "ae48c765c21c33c2496bdbe69145286392f7a704480493e8b8719b74b01380c1"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_config.h": {
+    "bytes": 6842,
+    "sha256": "9417b5f0604a73b0847cb8a7e2756af61469cf80d84ed74ec8b974e15840889a"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_dbgtrc.c": {
+    "bytes": 40408,
+    "sha256": "9ec04b38d345df695ec0313834eb14ae16e0cb0859870de61c837d52d484473e"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_dbgtrc.h": {
+    "bytes": 8148,
+    "sha256": "c02222df770665360e8f91d35d1ac075708199d21677af2f6aa01ebdf071e496"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_debug.c": {
+    "bytes": 29466,
+    "sha256": "f2460c2443f06fedd558850b6a5a903f4a1e0a432f79ceb6c85835667f3a6c03"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_debug.h": {
+    "bytes": 5836,
+    "sha256": "abded350f755874b0fd0ce9d73833d51d8c08d5bcc0185074be758e065ca34e7"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_ec_trace.h": {
+    "bytes": 2926,
+    "sha256": "c716ade39234cee87abbf52dc4f4518bd268b81f398352ecdc197d82d7db3211"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_lib.c": {
+    "bytes": 188196,
+    "sha256": "c2339f36a682b79d19c6251fa8cabbfbab95e0a5e1ba36ce57b58ea608bb7e87"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_lib.h": {
+    "bytes": 24878,
+    "sha256": "bf1dda29d008ed0f70f812b3eb32442a1c783db187390c227d567bd3de331c78"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_lib_sw_operators.c": {
+    "bytes": 36371,
+    "sha256": "099831c615a4975eba23e87427f4e6d49ceb56142420a6621c2b520449b13fca"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_lib_sw_operators.h": {
+    "bytes": 7242,
+    "sha256": "a2308c519f7a27211dca78f4d72dbe86fa2339a2bcd1a1c19591a27b6e4ba745"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_NN_interface.h": {
+    "bytes": 22102,
+    "sha256": "32dcc4293b914c648d8037ed33e1d1f35f9d3d2a0adb0f5d81a66cfc5232610a"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_osal.h": {
+    "bytes": 18145,
+    "sha256": "10617a999bb1be8aabf7cf557ca661248326c4c70726d5e87e8585d9b09d61cb"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_osal_freertos.c": {
+    "bytes": 1462,
+    "sha256": "bb325aa07b39777cc51cda637ef583b620066b90c9091b7f6f3710cb7acd5991"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_osal_freertos.h": {
+    "bytes": 6666,
+    "sha256": "7708b8f3b0c6f5235299d2471dc57926409cabc1bd426fd20c5479509fcae69b"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_osal_threadx.c": {
+    "bytes": 1012,
+    "sha256": "6ec14227ebeeba1f9af6babcee334fe099c89792efa5650366f1d066dd9aafa5"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_osal_threadx.h": {
+    "bytes": 8760,
+    "sha256": "3363a77495ab46edfa80ff5854c3814eadf7d7122e48467041c2245444d80176"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_osal_zephyr.c": {
+    "bytes": 3354,
+    "sha256": "db05d85292a35211ab87a99943dd5061dc4ed3c1f28d28045e09328ea4ea0a58"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_osal_zephyr.h": {
+    "bytes": 5541,
+    "sha256": "8bc77d92b72c1b954454dfca99a8469f77acf82416e04751b291654045a22a78"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_platform.h": {
+    "bytes": 10526,
+    "sha256": "bccf3e1a4cb6aa0a4ea053f2e04f1ecdffb0a8cb9aa01e4e9cb33684694edfa7"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_profiler.c": {
+    "bytes": 12037,
+    "sha256": "7f542cdc335a55200e1201431a196663b9663e7ed4f285c52e70b95bcd983f41"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_profiler.h": {
+    "bytes": 849,
+    "sha256": "92b5f6228407bb75c53cec5fa6825b43889a779a3491f4f20c768bfe978626c1"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_reg_helper.h": {
+    "bytes": 8072,
+    "sha256": "e896639fa837f0b41dde2a479ac603d0a3ddab379d99e080cfe589ae3d0bd730"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_reloc_network.c": {
+    "bytes": 49532,
+    "sha256": "447ce23daf5dac2a05d420e3e2ae55d0f9632fda032375590859763f2f0a5e3b"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_reloc_network.h": {
+    "bytes": 30237,
+    "sha256": "a630f45307bc158b5aaf54219e14810a797cbe10e8fd10e2ed86f64f93bcc564"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_rt_main.c": {
+    "bytes": 3427,
+    "sha256": "e9120f3d95fcde36610865edaa6e08fba721300e7d42bb9eceb92151e3544cfc"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_rt_main_irq_sched.c": {
+    "bytes": 3491,
+    "sha256": "627bbf2e7b310a7d86bf86f036561f708525226a7da0456fb16ce17ba0539e99"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_rt_user_api.h": {
+    "bytes": 20680,
+    "sha256": "73ea6aa2a6f053a9339eb10721dd27ad1a1613f408422c6f694818fc6074cf83"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_runtime.c": {
+    "bytes": 44579,
+    "sha256": "b8acc4b76454a3c1cb3623691d536e7b20c9c2bd781f1bf1d946bf1ff5275ecc"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_runtime.h": {
+    "bytes": 10839,
+    "sha256": "37965c57e69aebfe6a5d61b03c24fe694a7ef4dad02392bd455656ead4224f9b"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_stai_internal.c": {
+    "bytes": 15397,
+    "sha256": "ad73e5aec75d035bd9c028d7216b4b40b5d229d678f09b2d31a302dbeee05d8c"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_stai_internal.h": {
+    "bytes": 9451,
+    "sha256": "f218859efe82638ddb1416b7ad769a4a96b9d00ffe6385f6efb30d349903af3c"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_util.c": {
+    "bytes": 2676,
+    "sha256": "c51db4f0f7c86b0ece679578b53437ec8eb49abef1ccbd251bf417870d74521f"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_util.h": {
+    "bytes": 5093,
+    "sha256": "bcd42c4bef774fd3d71d740f0450896f748facf32be43ea4eb0377293cf63953"
+  },
+  "package/runtime/npu/ll_aton/ll_aton_version.h": {
+    "bytes": 918,
+    "sha256": "460cacee3f45f8728e8e5249f95b04837c8b5af93c59fd7dad6eb68f0798cec2"
+  },
+  "package/runtime/npu/ll_aton/ll_sw.h": {
+    "bytes": 16804,
+    "sha256": "64a5b0ad8657b22293be71d2455ebd2fd3ec4f51b0dee7e66769ccd09fd1bc67"
+  },
+  "package/runtime/npu/ll_aton/ll_sw_float.c": {
+    "bytes": 88211,
+    "sha256": "227abaee7e79d5e70ab45498eebb66331de900594871a7831f13a5f6c9c70702"
+  },
+  "package/runtime/npu/ll_aton/ll_sw_integer.c": {
+    "bytes": 86873,
+    "sha256": "ed216ae83d185669c1c2bc3ed5d88b05a6e101c9e1911af5576821a45dd12d21"
+  },
+  "package/runtime/npu/ll_aton/stai_aton_common.h": {
+    "bytes": 1899,
+    "sha256": "2fb1750e07b0974b6640347310932b4ac9e6c8f275430668d251708173206c29"
+  },
+  "package/runtime/npu/stm32n6/ATON-idxs.h": {
+    "bytes": 112185,
+    "sha256": "2b2a8833df09fdfbb45a2cc16668ce847ad5bcef6d744ca4e70ad0010fb1d97e"
+  },
+  "package/runtime/npu/stm32n6/ATON.h": {
+    "bytes": 826570,
+    "sha256": "e728f7cd0a0c2cb8f0d1f6fc94e527a50c37c92d54a03d34e5872bba1d97cfa2"
+  },
+  "package/runtime/npu/stm32n6/mcu_cache.c": {
+    "bytes": 1947,
+    "sha256": "ed1e37f68a4dc976668c8c5beaf854111d23bee8bbcbe3c48516a5bb57955dae"
+  },
+  "package/runtime/npu/stm32n6/mcu_cache.h": {
+    "bytes": 1114,
+    "sha256": "e2d25a4fb0be6526f9a3442bdd568a880946fb655a6bb839cd25da951183a248"
+  },
+  "package/runtime/npu/stm32n6/npu_cache.c": {
+    "bytes": 3416,
+    "sha256": "f272c340c86501ec141a835fcdee8109baf23099f3943cf8322ec4452ab4e4c4"
+  },
+  "package/runtime/npu/stm32n6/npu_cache.h": {
+    "bytes": 1606,
+    "sha256": "d0f0a852c9cff9c335c4f55a9936a411e3109922357766d6d8c8bd2d1aed5102"
+  },
+  "package/runtime/lib/stm32n6/NetworkRuntime1210_CM55_GCC.a": {
+    "bytes": 1402304,
+    "sha256": "e9f221c842aa43caae92b9811f078c213e34bb9c23302d9d119f5d1343a7acf0"
+  }
+}

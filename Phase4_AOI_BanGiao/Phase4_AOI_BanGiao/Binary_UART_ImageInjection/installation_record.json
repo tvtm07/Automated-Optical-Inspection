@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-30",
+  "board": "STM32N6570-DK",
+  "stlink_serial": "003F003B3234510E37333934",
+  "application_address": "0x70100000",
+  "programmer_version": "2.23.0",
+  "application_programming_verified": true,
+  "fsbl_compared_bytes": 62752,
+  "fsbl_matches_delivered_hex": true,
+  "fsbl_modified": false,
+  "model_weights_modified_in_this_install": false,
+  "otp_modified": false,
+  "boot_test": "passed: physical USB power disconnect/reconnect; fresh application startup captured; no SWD application load",
+  "application_sha256": "006700e5a77a097e26f5ee9df777ce6069c8c1f78bf886d3d71870e24180e627",
+  "signed_size_bytes": 618752,
+  "payload_offset_bytes": 1024,
+  "fsbl_image_copy_address": "0x34000000",
+  "fsbl_load_and_run_from_nor_test": true,
+  "normal_boot_switches": {
+    "SW1_BOOT1": "L",
+    "SW2_BOOT0": "L"
+  },
+  "image_test": "passed: 6220800 bytes; ROI center y=414; 21/21 pads; 11 GOOD and 10 NG",
+  "test_port": "COM5",
+  "boot_log": "SourceCode/.uart_validation/nor_boot.log",
+  "image_log": "SourceCode/.uart_validation/nor_image_ai.log"
+}

@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "mock_executable": "D:\\AOI_Training_Runtime\\model2_integration_20261102\\flash_mock\\mock_cli.exe",
+  "scope": "Fake CLI only; no board, probe or real programmer was accessed",
+  "backup_reads_before_writes": true,
+  "write_addresses": [
+    "0x70700000",
+    "0x70100000"
+  ],
+  "tampered_weights_rejected_before_programmer_call": true,
+  "calls": [
+    "-c port=SWD mode=UR reset=HWrst -el D:\\AOI_Training_Runtime\\model2_integration_20261102\\flash_mock\\ExternalLoader\\MX66UW1G45G_STM32N6570-DK.stldr -u 0x70100000 2621440 application_before.bin",
+    "-c port=SWD mode=UR reset=HWrst -el D:\\AOI_Training_Runtime\\model2_integration_20261102\\flash_mock\\ExternalLoader\\MX66UW1G45G_STM32N6570-DK.stldr -u 0x70700000 1048576 model2_slot_before.bin",
+    "-c port=SWD mode=UR reset=HWrst -el D:\\AOI_Training_Runtime\\model2_integration_20261102\\flash_mock\\ExternalLoader\\MX66UW1G45G_STM32N6570-DK.stldr -w model2.bin 0x70700000 -v",
+    "-c port=SWD mode=UR reset=HWrst -el D:\\AOI_Training_Runtime\\model2_integration_20261102\\flash_mock\\ExternalLoader\\MX66UW1G45G_STM32N6570-DK.stldr -w application.bin 0x70100000 -v"
+  ]
+}

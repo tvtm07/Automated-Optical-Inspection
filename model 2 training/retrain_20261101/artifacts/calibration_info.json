@@ -1,0 +1,24 @@
+{
+  "samples": 256,
+  "class_counts": {
+    "ng": 128,
+    "good": 128
+  },
+  "unique_frames": 199,
+  "source_split": "train only, no augmentation",
+  "npz_keys": [
+    "x_test",
+    "y_test"
+  ],
+  "input_shape": [
+    256,
+    3,
+    128,
+    128
+  ],
+  "dtype": "float32",
+  "min": -3.119375228881836,
+  "max": 7.376426696777344,
+  "finite": true,
+  "validation_npz": "validation_test_64.npz is held-out diagnostic data, not calibration data"
+}

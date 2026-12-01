@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "source_sha256": {
+    "Application/STM32N6570-DK/AOI/aoi_model2.c": "3128936dfdce60000da15ce2e6bdec9f292d7d5ccdc55985cf40a1cdedac8c6e",
+    "Application/STM32N6570-DK/AOI/aoi_model2.h": "ce9c5893363797e8d65974a4272168741b25fb84fac086e12fa1fe317ba4d3db",
+    "Model/cls/aoi_model2_config.h": "eb612f482c348eed7498e294a02d9cc3b2e9635e379f28f7937b673254e9eb33"
+  },
+  "checked_crops": 2300,
+  "max_input_difference_LSB": 1,
+  "exact_input_elements_fraction": 0.999999610790308,
+  "max_softmax_abs_error": 1.1920928955078125e-07,
+  "max_probability_difference_vs_original_QDQ": 0.017933450639247894,
+  "threshold": 0.72,
+  "results": {
+    "val": {
+      "metrics": {
+        "n": 1149,
+        "threshold": 0.72,
+        "accuracy": 0.9033942558746736,
+        "balanced_accuracy": 0.9059064226849461,
+        "roc_auc": 0.9623654371976519,
+        "average_precision_ng": 0.9767783459149173,
+        "macro_f1": 0.8997868272939638,
+        "precision_good": 0.8471074380165289,
+        "recall_good": 0.9172259507829977,
+        "precision_ng": 0.9443609022556391,
+        "recall_ng": 0.8945868945868946,
+        "confusion_matrix_good_ng": [
+          [
+            410,
+            37
+          ],
+          [
+            74,
+            628
+          ]
+        ],
+        "false_accept_ng_as_good": 74,
+        "false_reject_good_as_ng": 37
+      },
+      "changed_decisions_vs_original_QDQ": 0
+    },
+    "test": {
+      "metrics": {
+        "n": 1151,
+        "threshold": 0.72,
+        "accuracy": 0.9235447437011295,
+        "balanced_accuracy": 0.9292952366449025,
+        "roc_auc": 0.9770398289329247,
+        "average_precision_ng": 0.9866597589059524,
+        "macro_f1": 0.9210399945119023,
+        "precision_good": 0.8631790744466801,
+        "recall_good": 0.955456570155902,
+        "precision_ng": 0.9694189602446484,
+        "recall_ng": 0.9031339031339032,
+        "confusion_matrix_good_ng": [
+          [
+            429,
+            20
+          ],
+          [
+            68,
+            634
+          ]
+        ],
+        "false_accept_ng_as_good": 68,
+        "false_reject_good_as_ng": 20
+      },
+      "changed_decisions_vs_original_QDQ": 0
+    }
+  },
+  "scope": "Actual C pre/postprocessing + source QDQ reference on PC. Firmware builds separately. No NPU/board execution."
+}

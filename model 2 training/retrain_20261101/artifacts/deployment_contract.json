@@ -1,0 +1,35 @@
+{
+  "architecture": "mobilenetv2_050.lamb_in1k",
+  "input_name": "input",
+  "input_shape": [
+    1,
+    3,
+    128,
+    128
+  ],
+  "input_float_type": "float32",
+  "layout": "NCHW",
+  "color": "RGB",
+  "resize": "half-pixel bilinear, edge-clamped, rounded to uint8 as firmware aoi_model2.c",
+  "normalization": "per-image per-channel population (x/255-mean)/max(std,0.001); NOT ImageNet mean/std",
+  "output_name": "output",
+  "output_shape": [
+    1,
+    2
+  ],
+  "output_semantics": [
+    "GOOD logit",
+    "NG logit"
+  ],
+  "p_ng": "exp(logit_ng-max)/(exp(logit_good-max)+exp(logit_ng-max))",
+  "decision_threshold_float": 0.44500000000000006,
+  "default_threshold": 0.5,
+  "quantization": "Read input/output scales and zero points from NEW ST-generated metadata; do not reuse old constants. Revalidate threshold after INT8 conversion.",
+  "firmware_changes_required_after_quantization": [
+    "replace generated Model2 C/header and weights together",
+    "update IN_SCALE, IN_ZP, OUT_SCALE, OUT_ZP in aoi_model2.c",
+    "update Model2 CRC/byte-size checks in main.c",
+    "revalidate decision threshold on held-out data and board"
+  ],
+  "firmware_status": "Existing source and flashed board were not modified by this training pipeline"
+}

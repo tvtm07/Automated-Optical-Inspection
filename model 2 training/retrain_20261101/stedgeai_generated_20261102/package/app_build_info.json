@@ -1,0 +1,126 @@
+{
+    "version": "1.0",
+    "tool-version": "4-1-0-20732",
+    "target": "stm32n6npu",
+    "c-name": "network_cls",
+    "model-file": "D:/AOI_Training_Runtime/model2_codegen/20261102_104253/model2_int8.onnx",
+    "creating-date": "2026-11-02 10:43:07",
+    "macc": 0,
+    "inputs-allocation": true,
+    "outputs-allocation": true,
+    "inputs": [
+        {
+            "name": "Input_2_out_0",
+            "shape": [
+                1,
+                3,
+                128,
+                128
+            ],
+            "nb-elem": 49152,
+            "size-bytes": 49152,
+            "data-format": {
+                "type": "S8",
+                "bit-size": 8,
+                "c-type": "int8_t",
+                "scale": [
+                    0.0411600061
+                ],
+                "zero": [
+                    -52
+                ]
+            }
+        }
+    ],
+    "outputs": [
+        {
+            "name": "Quantize_250_out_0",
+            "shape": [
+                1,
+                2
+            ],
+            "nb-elem": 2,
+            "size-bytes": 2,
+            "data-format": {
+                "type": "S8",
+                "bit-size": 8,
+                "c-type": "int8_t",
+                "scale": [
+                    0.0263624564
+                ],
+                "zero": [
+                    -2
+                ]
+            }
+        }
+    ],
+    "c-files": [
+        "generated/network_cls.c",
+        "generated/stai_network_cls.c",
+        "runtime/npu/ll_aton/ecloader.c",
+        "runtime/npu/ll_aton/ll_aton.c",
+        "runtime/npu/ll_aton/ll_aton_cipher.c",
+        "runtime/npu/ll_aton/ll_aton_dbgtrc.c",
+        "runtime/npu/ll_aton/ll_aton_debug.c",
+        "runtime/npu/ll_aton/ll_aton_lib.c",
+        "runtime/npu/ll_aton/ll_aton_lib_sw_operators.c",
+        "runtime/npu/ll_aton/ll_aton_osal_freertos.c",
+        "runtime/npu/ll_aton/ll_aton_osal_threadx.c",
+        "runtime/npu/ll_aton/ll_aton_osal_zephyr.c",
+        "runtime/npu/ll_aton/ll_aton_profiler.c",
+        "runtime/npu/ll_aton/ll_aton_reloc_network.c",
+        "runtime/npu/ll_aton/ll_aton_rt_main.c",
+        "runtime/npu/ll_aton/ll_aton_rt_main_irq_sched.c",
+        "runtime/npu/ll_aton/ll_aton_runtime.c",
+        "runtime/npu/ll_aton/ll_aton_stai_internal.c",
+        "runtime/npu/ll_aton/ll_aton_util.c",
+        "runtime/npu/ll_aton/ll_sw_float.c",
+        "runtime/npu/ll_aton/ll_sw_integer.c",
+        "runtime/npu/stm32n6/mcu_cache.c",
+        "runtime/npu/stm32n6/npu_cache.c"
+    ],
+    "include-dirs": [
+        "runtime/inc",
+        "runtime/npu/ll_aton",
+        "runtime/npu/stm32n6"
+    ],
+    "libraries": [
+        "runtime/lib/stm32n6/NetworkRuntime1210_CM55_GCC.a"
+    ],
+    "c-defines": {
+        "common": [
+            "LL_ATON_PLATFORM=LL_ATON_PLAT_STM32N6",
+            "LL_ATON_RT_MODE=LL_ATON_RT_ASYNC",
+            "LL_ATON_SW_FALLBACK",
+            "LL_ATON_OSAL=LL_ATON_OSAL_BARE_METAL",
+            "LL_ATON_DBG_BUFFER_INFO_EXCLUDED=1"
+        ],
+        "debug": [
+            "LL_ATON_DUMP_DEBUG_API",
+            "LL_ATON_EB_DBG_INFO"
+        ],
+        "release": []
+    },
+    "mempool-files": [
+        {
+            "name": "npuRAM5",
+            "initializer": null,
+            "addr": "0x342e0000",
+            "rights": "read/write",
+            "size": 262144,
+            "npu-cacheable": false
+        },
+        {
+            "name": "octoFlash",
+            "initializer": "generated/network_cls_atonbuf.xSPI2.raw",
+            "addr": "0x71000000",
+            "rights": "read-only",
+            "size": 696960,
+            "npu-cacheable": true
+        }
+    ],
+    "toolchains": "gcc (GNU Compiler Collection)",
+    "npu-version": "1-1-5-11",
+    "mve-enabled": true,
+    "neural-art-enabled": true
+}

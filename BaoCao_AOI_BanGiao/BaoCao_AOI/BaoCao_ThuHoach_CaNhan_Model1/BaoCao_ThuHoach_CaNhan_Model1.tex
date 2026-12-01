@@ -1,0 +1,496 @@
+% !TeX program = xelatex
+% Encoding: UTF-8. Bien dich bang XeLaTeX hai lan; khong can BibTeX.
+% Tai lieu tu chua: khong phu thuoc anh, tep .bib hay duong dan tren may tac gia.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.4cm,headheight=16pt]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\setmonofont{Latin Modern Mono}[Scale=0.85]
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{enumitem,setspace,titlesec,fancyhdr}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Báo cáo thu hoạch cá nhân -- Dự án AOI},pdfsubject={Huấn luyện YOLOv8n và phát triển thuật toán crop pad},pdfauthor={}}
+\urlstyle{same}
+\setstretch{1.18}
+\setlength{\parindent}{1.1cm}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\normalfont\large\bfseries}{CHƯƠNG \thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Báo cáo thu hoạch cá nhân}
+\fancyhead[R]{\small Dự án AOI -- Model 1}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\newcommand{\term}[1]{\textit{#1}}
+\newcommand{\aoiNG}{\textsf{NG}}
+\newcommand{\good}{\textsf{GOOD}}
+\newcommand{\missing}{\textsf{MISSING}}
+\newcommand{\reject}{\textsf{REJECTED}}
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries BÁO CÁO THU HOẠCH CÁ NHÂN\par}
+  \vspace{5pt}
+  {\large\bfseries DỰ ÁN AUTOMATED OPTICAL INSPECTION (AOI)\par}
+  \vspace{5pt}
+  {\normalsize Phạm vi phụ trách: huấn luyện YOLOv8n và phát triển thuật toán crop pad}
+\end{center}
+\vspace{3pt}
+
+Báo cáo trình bày quá trình tham gia dự án của em ở công đoạn phát hiện, định vị và trích xuất ảnh pad, tương ứng với Model 1 và các thuật toán xử lý ảnh liên quan. Trọng tâm là phương pháp thực hiện, kết quả có căn cứ và những kiến thức, kỹ năng em thu nhận được. Các kết quả phân loại bề mặt của Model 2 và vận hành trên STM32N6570-DK được trình bày trong mối liên hệ với sản phẩm chung của nhóm.
+
+\begingroup
+\small
+\setstretch{1.0}
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{TỔNG QUAN DỰ ÁN}
+
+\subsection{Bối cảnh và lý do thực hiện dự án}
+Dự án hướng tới kiểm tra quang học các pad kim loại trên ảnh hiển vi của linh kiện điều khiển màn hình sau khi mở lớp bảo vệ, phục vụ bài toán kiểm tra và phân tích lỗi. Những biểu hiện cần quan tâm gồm mất hoặc không quan sát được pad, ăn mòn, nhiễm bẩn, đốm tối và hư hại bề mặt. Kiểm tra thủ công phụ thuộc kinh nghiệm người quan sát, trong khi ảnh thực tế có thể thay đổi độ sáng, ám màu, dịch chuyển và nghiêng hàng pad.
+
+Nhóm xây dựng một hệ thống AOI kết hợp học sâu với xử lý hình học, triển khai trên STM32N6570-DK. Trong hệ thống này, định vị pad là bước đầu vào có ảnh hưởng trực tiếp đến kết quả kiểm tra: nếu vùng cắt bị lệch, thiếu thân pad hoặc chứa quá nhiều dây và nền, bộ phân loại phía sau có thể nhận sai ngay cả khi mô hình phân loại đã được huấn luyện tốt.
+
+\subsection{Mục tiêu và phạm vi dự án}
+Mục tiêu là xây dựng chuỗi xử lý từ ảnh đầu vào đến kết quả kiểm tra theo từng pad. Mỗi vùng quan sát cần xác định 21 vị trí pad quan tâm, trích xuất vùng ảnh tương ứng và phân loại bề mặt thành \good{} hoặc \aoiNG{}. Hệ thống đồng thời cần thông báo vị trí không có phát hiện phù hợp và từ chối những ảnh không đủ điều kiện xử lý tin cậy.
+
+Phạm vi công việc của em tập trung vào huấn luyện YOLOv8n để phát hiện pad; phát triển, thử nghiệm các thuật toán crop, xử lý nghiêng và kiểm tra bố trí pad; chuẩn bị đầu ra cho công đoạn phân loại. Model 2 dùng MobileNetV2 để phân loại \good{}/\aoiNG{}, còn firmware, giao tiếp, bộ nhớ và hiển thị là các phần việc được phối hợp trong nhóm.
+
+\subsection{Tổng quan kiến trúc hệ thống}
+Kiến trúc xử lý được tổ chức thành hai mô hình nối tiếp và một bước xử lý hình học ở giữa, như Bảng~\ref{tab:architecture}. Model 1 phát hiện vị trí; Model 2 nhận xét bề mặt. Cách chia này giúp hai nhiệm vụ có dữ liệu, tiêu chí đánh giá và giao diện đầu vào rõ ràng.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Các công đoạn chính của hệ thống AOI.}\label{tab:architecture}
+\begin{tabularx}{\linewidth}{@{}p{3.2cm}Y@{}}
+\toprule
+Công đoạn & Chức năng và đầu ra \\
+\midrule
+Ảnh đầu vào & Ảnh RGB888 kích thước $1920\times1080$; giữ lại ảnh màu gốc để cắt pad. \\
+Chuẩn bị Model 1 & Lấy dải ảnh $1732\times256$, chuyển xám và chia thành ba tile $640\times256$ có chồng lấn. \\
+YOLOv8n & Phát hiện một lớp \texttt{pad}, trả về các hộp giới hạn và điểm tin cậy. \\
+Hình học và crop & Ghép phát hiện, khớp hàng pad, xác định 21 vị trí quan tâm, ổn định hộp và cắt từ ảnh RGB gốc. \\
+Model 2 và hiển thị & Phân loại crop $128\times128$; vẽ khung xanh cho \good{}, đỏ cho \aoiNG{}; thông báo riêng khi thiếu vị trí hoặc phải kiểm tra thủ công. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Nền tảng STM32N6570-DK có bộ xử lý Cortex-M55 và bộ tăng tốc Neural-ART, cùng bộ nhớ ngoài phục vụ trọng số và ảnh~\cite{stboard}. Ở cấu hình được kiểm thử ngày 20/11/2026, PC gửi ảnh qua UART USART1 ở 921600 bps; firmware thực hiện suy luận và hiển thị trên board. Camera USB HY-6110 là nguồn ảnh trong thiết kế và các giai đoạn trước của dự án; lần kiểm thử bàn giao này sử dụng ảnh do PC cung cấp, do đó không được dùng để kết luận về vận hành camera hiện tại~\cite{hardware,firmware}.
+
+\section{CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ}
+
+\subsection{Nguyên lý hoạt động của AOI}
+AOI sử dụng ảnh của đối tượng để kiểm tra các đặc trưng hình học và bề mặt. Với bài toán này, hệ thống cần lần lượt trả lời: pad nằm ở đâu, pad thuộc vị trí nào và bề mặt pad có đạt yêu cầu hay không. Học sâu phù hợp với việc nhận biết pad trong điều kiện ảnh thay đổi; các quy luật về khoảng cách và bố trí hàng pad giúp kiểm tra tính hợp lý của kết quả phát hiện.
+
+Trạng thái \missing{} trong phần mềm thể hiện một vị trí dự kiến chưa ghép được với phát hiện phù hợp. Trạng thái này có thể xuất phát từ pad thực sự không còn, ảnh bị cắt mất, suy giảm tương phản hoặc lỗi phát hiện. Vì vậy, cần phân biệt nó với kết luận khuyết tật bề mặt của Model 2 và với lỗi thu nhận ảnh.
+
+\subsection{Các kiến thức chuyên môn liên quan}
+YOLOv8 là mô hình phát hiện đối tượng; phiên bản nano được lựa chọn để phù hợp hơn với giới hạn tài nguyên. Mô hình dự đoán tọa độ hộp giới hạn và điểm tin cậy, sau đó cần lọc ngưỡng và loại bỏ các phát hiện trùng. Trong dự án, mô hình triển khai cuối phát hiện một lớp \texttt{pad}; việc chọn 21 pad cần kiểm tra được thực hiện bằng thuật toán hình học~\cite{ultralytics,model1report}.
+
+Hai chỉ số cơ bản của phát hiện là
+\begin{equation}
+  \mathrm{Precision}=\frac{TP}{TP+FP},\qquad
+  \mathrm{Recall}=\frac{TP}{TP+FN}.
+\end{equation}
+Trong đó, $TP$ là phát hiện ghép đúng với nhãn, $FP$ là phát hiện thừa và $FN$ là đối tượng bị bỏ sót. Độ chồng khít của hộp dự đoán $B$ và hộp nhãn $G$ được đo bằng
+\begin{equation}
+  \operatorname{IoU}(B,G)=\frac{|B\cap G|}{|B\cup G|}.
+\end{equation}
+AP50 đánh giá ở ngưỡng IoU 0,5; AP50--95 xét nhiều ngưỡng từ 0,5 đến 0,95. Với crop pad, còn cần theo dõi sai số tâm, chiều rộng và chiều cao hộp, vì chỉ cần lệch vài pixel cũng có thể làm thay đổi nội dung đưa vào bộ phân loại.
+
+Các kiến thức xử lý ảnh được sử dụng gồm phân ngưỡng Otsu, phép đóng hình thái, thống kê theo hàng, phép biến đổi affine và nội suy song tuyến tính. Ở bước xử lý bố trí pad, trung vị giúp giảm ảnh hưởng của ngoại lệ; khớp lưới khoảng cách đều và bình phương tối thiểu giúp ước lượng vị trí hàng pad. Lượng tử hóa INT8 phục vụ triển khai, nhưng phải kiểm tra cả chất lượng tọa độ sau chuyển đổi; phần dự đoán khoảng cách theo phân bố của đầu phát hiện có liên hệ với phương pháp Distribution Focal Loss~\cite{gfl,model1report}.
+
+\subsection{Công nghệ và công cụ sử dụng}
+Em sử dụng Python, Ultralytics/PyTorch để huấn luyện và thử mô hình; OpenCV, NumPy để xử lý ảnh, tính hình học và crop. Dữ liệu được quản lý theo cấu trúc ảnh--nhãn YOLO; ONNX là định dạng trung gian phục vụ suy luận, so sánh kết quả và chuyển sang công cụ ST. Nhóm sử dụng ST Edge AI, STM32CubeIDE và mã C để tích hợp lên STM32N6570-DK. Công cụ ST hỗ trợ sinh mã chuyên biệt và kiểm tra mô hình trên nền tảng Neural-ART~\cite{stedgeai}. Mỗi công cụ có vai trò riêng; kết quả chạy đúng trong Python vẫn cần được đối chiếu với đường xử lý thực tế trên thiết bị.
+
+\section{QUÁ TRÌNH THAM GIA DỰ ÁN}
+
+\subsection{Vai trò và nhiệm vụ cá nhân}
+Trong phân công của nhóm, em phụ trách Model 1, gồm huấn luyện YOLOv8n để phát hiện pad và phát triển các thuật toán hỗ trợ trích xuất ảnh pad. Sản phẩm của phần việc này không chỉ là tệp trọng số, mà còn là các vùng ảnh có vị trí, thứ tự và nội dung phù hợp để bộ phân loại bề mặt sử dụng.
+
+Nhiệm vụ của em được triển khai theo bốn hướng liên quan chặt chẽ với nhau. Thứ nhất, tìm hiểu đặc điểm ảnh, cách gán nhãn và lựa chọn đầu ra phù hợp cho mô hình phát hiện. Thứ hai, xây dựng quy trình huấn luyện, lựa chọn checkpoint và kiểm tra chất lượng phát hiện. Thứ ba, phát triển các xử lý sau phát hiện như lọc nhiễu, sắp thứ tự pad, nhận biết khoảng trống, bù nghiêng và crop. Thứ tư, phối hợp với các thành viên phụ trách Model 2 và firmware để thống nhất vùng ảnh đầu vào, cách biến đổi tọa độ và tiêu chí đánh giá.
+
+Phạm vi đóng góp trực tiếp của em thể hiện rõ ở các thử nghiệm YOLOv8n và mã Python crop pad. Các bước hoàn thiện như ghép tile, khớp hình học, giữ phần giải mã ở float, chuyển sang C và kiểm thử NPU được trình bày dưới góc độ kết quả hoàn thiện của hệ thống mà em cần hiểu, đối chiếu và phối hợp. Em không quy toàn bộ phần huấn luyện Model 2 hoặc lập trình nền tảng nhúng thành công việc cá nhân của mình.
+
+\subsection{Phương pháp và quá trình thực hiện}
+
+\subsubsection{Khảo sát ảnh và xác định đúng nhiệm vụ phát hiện}
+Khi bắt đầu, em tiếp cận bài toán từ yêu cầu cắt được các pad có dây nối ra khỏi ảnh tổng thể. Về hình dạng, thân pad tương đối rộng, trong khi dây nối hẹp và có thể kéo dài hoặc uốn cong. Những yếu tố này ảnh hưởng đến cả việc gán hộp lẫn bước crop. Ngoài ra, một số pad có vết rỗ, vùng tối hoặc bị ăn mòn, làm cho ranh giới đối tượng khó xác định bằng một ngưỡng độ sáng đơn giản.
+
+Một vấn đề cần giải quyết sớm là xác định Model 1 phải học điều gì. Ở giai đoạn thử nghiệm ban đầu, dữ liệu và chương trình được tổ chức với hai lớp \texttt{wired} và \texttt{unwired}. Mô hình vừa định vị vừa phân biệt pad có dây và không có dây. Cách tiếp cận này phù hợp để khảo sát, nhưng gắn quyết định chọn pad cần kiểm tra với hình thức biểu hiện của dây trong ảnh. Khi dây bị nghiêng, đứt quãng hoặc lẫn vào nền, cách phân lớp đó có thể gây khó khăn cho công đoạn đếm và đánh số.
+
+Trong phương án triển khai cuối, YOLOv8n chỉ phát hiện một lớp \texttt{pad}; thuật toán hình học xác định tập 21 vị trí quan tâm dựa trên hàng pad và điểm neo. Như vậy, pad dummy vẫn có thể được mô hình phát hiện, nhưng được loại khỏi tập cần phân loại sau bước xác định vị trí. Đây là thay đổi về cách phân chia nhiệm vụ, không phải đơn thuần đổi tên nhãn. Từ quá trình này, em hiểu rằng định nghĩa đầu ra phải bám sát nhu cầu của hệ thống, thay vì yêu cầu mạng học đồng thời mọi quy tắc nghiệp vụ.
+
+\subsubsection{Chuẩn bị dữ liệu và huấn luyện YOLOv8n}
+Em sử dụng YOLOv8n làm mô hình nền và xây dựng chương trình huấn luyện với Ultralytics. Trong các mã thử nghiệm ban đầu còn lưu trong dự án, cấu hình đặt 100 epoch, batch size 16, kích thước ảnh huấn luyện 640 và khởi tạo từ \texttt{yolov8n.pt}. Đây là cấu hình của giai đoạn thử nghiệm hai lớp; không thể dùng nguyên các thông số này để mô tả mọi lần huấn luyện về sau~\cite{earlycode,week5}.
+
+Đối với phương án cuối được báo cáo, dữ liệu gồm 1.161 tile ảnh xám kích thước $640\times256$ với 10.320 hộp pad. Các tile được tạo từ 387 dải ảnh, mỗi dải chia thành ba phần chồng lấn. Việc chia train, validation và test được thực hiện theo dải ảnh gốc để các tile có phần nội dung trùng nhau không bị phân tán sang các tập khác nhau. Bộ validation gồm 174 tile; bộ test gồm 177 tile~\cite{plan,model1report}.
+
+Khi chuẩn bị dữ liệu, em rút ra ba yêu cầu. Một là hộp nhãn phải bám vào thân pad đủ nhất quán để mô hình học được kích thước vùng cần lấy, thay vì mỗi ảnh khoanh một kiểu. Hai là cần kiểm tra việc chuyển tọa độ nhãn khi cắt tile, nhất là những pad bị cắt tại ranh giới. Ba là ảnh tăng cường và ảnh hiệu chuẩn phải phản ánh đúng miền đầu vào sau tiền xử lý. Ảnh toàn cảnh bị ép về một kích thước khác có thể cùng chứa pad, nhưng kích thước đối tượng và phân bố cường độ lại khác với tile mà mô hình thực sự xử lý.
+
+Em đánh giá quá trình huấn luyện qua cả loss và chỉ số định vị. Báo cáo đánh giá Model 1 ghi nhận 73 epoch đã chạy, checkpoint tốt nhất ở epoch 43 và dừng sớm sau 30 epoch không cải thiện. mAP50 trên validation đã đạt 0,995 từ epoch 8; các epoch tiếp theo chủ yếu cải thiện độ khít của hộp. Vì vậy, việc chọn mô hình không chỉ dựa vào cảm giác ``đã nhìn thấy đủ pad'', mà cần dựa vào chất lượng định vị và khả năng tạo crop ổn định~\cite{model1report}.
+
+Các mốc huấn luyện trên thuộc những giai đoạn khác nhau. Sự phân biệt này giúp em tránh một lỗi khi viết báo cáo kỹ thuật: lấy thông số của chương trình thử nghiệm ban đầu để giải thích cho một checkpoint cuối không cùng cấu hình hoặc cùng dữ liệu.
+
+\subsubsection{Phát triển thuật toán kiểm tra thiếu pad từ khoảng cách}
+Sau khi có tọa độ từ YOLO, em xây dựng thuật toán sắp các pad theo tâm ngang và kiểm tra khoảng cách giữa các pad liên tiếp. Ý tưởng là hàng pad có bố trí đều; nếu hai phát hiện cách nhau gần nhiều lần bước pad, giữa chúng có thể có vị trí chưa được phát hiện.
+
+Trong mã thử nghiệm, tỷ lệ hình học từ bản vẽ được dùng dưới dạng $P/W=25/18$, với $W$ là bề rộng pad và $P$ là bước tâm--tâm. Thay vì lấy bề rộng một hộp bất kỳ, chương trình lấy trung vị của các bề rộng để giảm ảnh hưởng của một vài hộp lệch:
+\begin{equation}
+  \widehat{P}=\operatorname{median}(w_1,\ldots,w_n)\frac{25}{18}.
+\end{equation}
+Số vị trí có thể thiếu giữa hai tâm liên tiếp được ước lượng bằng
+\begin{equation}
+  m_i=\max\left(0,\operatorname{round}\left(\frac{x_{i+1}-x_i}{\widehat{P}}\right)-1\right).
+\end{equation}
+Tỷ lệ trên là giả thiết gắn với mẫu linh kiện trong thử nghiệm, không phải hằng số áp dụng cho mọi loại pad. Mã cũng so sánh tổng số phát hiện với 21 để cảnh báo số lượng bất thường~\cite{earlycode}.
+
+Thuật toán này đơn giản và dễ kiểm tra, nhưng còn hạn chế: hộp dự đoán bị phình có thể làm bước ước lượng sai; phát hiện trùng có thể làm khoảng cách bị chia nhỏ; thiếu pad ở đầu hàng không thể được định vị chắc chắn chỉ bằng khoảng trống giữa hai phát hiện. Do đó, kết quả đếm cần được kiểm tra bằng cấu trúc toàn hàng và điểm neo, thay vì chỉ dựa vào số lượng.
+
+Qua bước này, em học được cách chuyển một quy luật vật lý thành kiểm tra định lượng, đồng thời thấy rõ giới hạn của quy luật đó. Một khoảng trống trong kết quả phát hiện cần được ghi nhận để kiểm tra, chưa đủ để khẳng định một lỗi vật lý cụ thể của linh kiện.
+
+\subsubsection{Bù nghiêng và crop cục bộ trong bản thử nghiệm}
+Ảnh nghiêng làm hộp giới hạn song song với trục ảnh chứa thêm nền ở hai phía. Khi crop trực tiếp bằng hộp này, vùng đầu vào có thể thừa nền hoặc lấn sang pad bên cạnh. Trong bản thử nghiệm Python, em ước lượng góc hàng pad từ tọa độ tâm các pad ở hai đầu:
+\begin{equation}
+  \theta=\operatorname{atan2}(y_{\text{cuối}}-y_{\text{đầu}},
+                             x_{\text{cuối}}-x_{\text{đầu}}).
+\end{equation}
+Thay vì xoay toàn bộ ảnh độ phân giải cao, chương trình cắt vùng nhỏ quanh từng pad, nới biên, xoay cục bộ rồi xén phần lề. Cách tổ chức này giúp giới hạn kích thước ảnh trung gian và phù hợp hơn với định hướng triển khai trên thiết bị nhúng.
+
+Mã thử nghiệm sử dụng lề 30 pixel, chặn tọa độ theo kích thước ảnh và kiểm tra vùng crop rỗng. Các điều kiện này cần thiết vì một pad gần mép ảnh có thể không còn đủ lề để xoay như pad ở giữa ảnh. Nếu giả định mọi ROI đều nằm trọn trong ảnh, thao tác cắt sẽ dễ tạo ra vùng thiếu dữ liệu hoặc vùng không hợp lệ~\cite{earlycode}.
+
+Cách ước lượng góc bằng hai đầu hàng cũng giúp em nhận ra ảnh hưởng của ngoại lệ: một hộp sai ở đầu hàng có thể làm góc chung bị sai. Trong hệ thống hoàn thiện, khớp đường qua nhiều tâm pad và loại ngoại lệ là cơ sở ổn định hơn. Hai cách này thuộc các giai đoạn phát triển khác nhau; mã crop firmware hiện tại dùng hộp khớp theo hàng và nội suy vùng RGB, không thực hiện nguyên chuỗi xoay ROI rồi cắt dây của bản Python ban đầu.
+
+\subsubsection{Xây dựng Smart Crop để tách thân pad khỏi dây nối}
+Với các pad có dây nối, hộp phát hiện có thể bao gồm cả phần thân rộng và phần dây hẹp phía dưới. Em phát triển hàm \texttt{get\_smart\_y\_cut()} để tìm điểm cắt theo biến thiên bề rộng vùng sáng. Quy trình thực hiện trong mã gồm chuyển ROI sang xám, phân ngưỡng Otsu, đóng hình thái bằng kernel $5\times5$, rồi đếm điểm ảnh trắng trên từng hàng~\cite{earlycode}.
+
+Gọi $N(y)$ là số điểm ảnh trắng ở hàng $y$, $N_{\max}$ là giá trị lớn nhất của các hàng trong ROI. Thuật toán bắt đầu tìm từ nửa dưới ROI, phát hiện hàng có
+\begin{equation}
+  N(y)<0{,}85N_{\max}.
+\end{equation}
+Khi điều kiện thỏa mãn, chương trình chọn vị trí cắt lùi lên 2 pixel, đồng thời không cho cắt vượt lên nửa trên ảnh. Nếu không tìm được điểm chuyển tiếp, mã dùng phương án dự phòng ở khoảng 80\% chiều cao ROI.
+
+Điểm cần chú ý là các vùng rỗ hoặc bụi trên thân pad cũng tạo điểm tối. Nếu đếm trực tiếp, thuật toán có thể hiểu nhầm đó là đoạn bắt đầu của dây và cắt ngang thân pad. Phép đóng hình thái được dùng để giảm những lỗ nhỏ trên \emph{mặt nạ phục vụ xác định điểm cắt}; ảnh màu nguồn vẫn được giữ để bảo toàn thông tin khuyết tật. Việc chỉ bắt đầu tìm từ nửa dưới cũng hạn chế phản ứng với nhiễu ở đầu pad.
+
+Em còn thử lọc các phát hiện có diện tích nhỏ hơn một nửa diện tích trung vị trước khi xử lý. Những ngưỡng 0,85; 0,5 hay kích thước kernel đều là tham số thực nghiệm của bản thử, cần kiểm tra lại nếu thay đổi độ phóng đại và điều kiện ảnh. Bài học của em là phải tách hai việc: làm sạch mặt nạ để tìm hình học và bảo toàn dữ liệu bề mặt để phân loại lỗi. Nếu sửa trực tiếp ảnh đưa vào Model 2 nhằm làm pad ``đẹp hơn'', hệ thống có thể xóa chính dấu hiệu cần kiểm tra.
+
+\subsubsection{Thử nghiệm phương án nhẹ hơn và đánh giá giới hạn}
+Để tìm hướng giảm tài nguyên cho bước định vị, em khảo sát thêm phương án FOMO và phương án dùng YOLOv8n chỉ phát hiện marker, sau đó nội suy vị trí pad. Báo cáo tuần 7 ghi nhận cả hai hướng thử nghiệm~\cite{week7}.
+
+Với FOMO, ảnh hàng pad dài được thu nhỏ về ảnh vuông. Trong cấu hình thử đó, khoảng cách giữa các pad bị nén và nhiều tâm pad rơi vào cùng vùng lưới, khiến các đối tượng gần nhau khó được tách. Kết quả này giúp em hiểu rằng lợi thế tốc độ và bộ nhớ của một kiến trúc chỉ có ý nghĩa khi độ phân giải không gian còn đủ cho mật độ đối tượng. Đây là nhận xét cho cấu hình đã thử, không phải kết luận rằng FOMO không thể dùng cho mọi bài toán pad.
+
+Với phương án marker, chương trình xác định vị trí mốc, dùng bước pad và độ lệch hình học để tính ra 21 tâm crop. Cách này cho vùng cắt đều và giảm phụ thuộc vào hộp riêng lẻ của từng pad. Tuy nhiên, nếu marker mất hoặc tham số bước không đúng, toàn bộ hàng crop bị ảnh hưởng. Hơn nữa, nội suy đủ 21 vùng không chứng minh rằng 21 pad thực sự có mặt. Vì vậy, phương án chỉ dùng marker không thay thế hoàn toàn yêu cầu phát hiện pad và kiểm tra thiếu.
+
+Từ các thử nghiệm, em rút ra hướng kết hợp: mạng phát hiện cung cấp bằng chứng về sự hiện diện; hình học và marker cung cấp tính nhất quán về vị trí. Việc kết hợp phải giữ rõ hai vai trò, tránh dùng một giả thiết hình học để tự tạo ra kết quả hiện diện mà mô hình chưa quan sát được.
+
+\subsubsection{Hoàn thiện đường xử lý bằng strip và ba tile chồng lấn}
+Trong phương án triển khai, hàng pad được lấy trong dải $1732\times256$ và xử lý bằng ba tile $640\times256$, đặt tại các vị trí ngang $0$, $546$ và $1092$. Hai tile kề nhau chồng 94 pixel. Cách chia này giữ tỷ lệ và kích thước pad ở mức ảnh gốc trong dải, tránh việc ép cả hàng dài vào một ảnh nhỏ làm mất chi tiết~\cite{plan,firmware}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.83cm,y=0.75cm,font=\small]
+  \draw[fill=gray!10] (0,0) rectangle (17.32,0.55);
+  \node at (8.66,0.28) {Strip $1732\times256$};
+  \draw[fill=blue!12,draw=blue!70!black] (0,-1.05) rectangle (6.4,-0.4);
+  \draw[fill=green!12,draw=green!40!black] (5.46,-2) rectangle (11.86,-1.35);
+  \draw[fill=orange!15,draw=orange!70!black] (10.92,-2.95) rectangle (17.32,-2.3);
+  \node at (3.2,-0.72) {Tile 0: $x\in[0,640)$};
+  \node at (8.66,-1.67) {Tile 1: $x\in[546,1186)$};
+  \node at (14.12,-2.62) {Tile 2: $x\in[1092,1732)$};
+  \draw[dashed,gray] (5.46,0) -- (5.46,-2.05);
+  \draw[dashed,gray] (6.4,0) -- (6.4,-2.05);
+  \draw[dashed,gray] (10.92,0) -- (10.92,-3);
+  \draw[dashed,gray] (11.86,0) -- (11.86,-3);
+\end{tikzpicture}
+\caption{Ba tile giữ nguyên tỷ lệ vùng pad; phần chồng lấn hỗ trợ ghép phát hiện ở đường nối.}
+\label{fig:tiles}
+\end{figure}
+
+Mỗi hộp phát hiện được chuyển từ tọa độ tile về tọa độ strip bằng cách cộng độ lệch ngang của tile. Sau đó, các hộp trùng được ghép bằng NMS. Đây là bước dễ xảy ra sai lệch nếu bỏ quên offset hoặc dùng nhầm tọa độ ảnh hiển thị với tọa độ ảnh gốc.
+
+Một vấn đề thực tế là pad nằm qua mép tile có thể chỉ hiện một phần trong tile đó. NMS chỉ dựa vào điểm tin cậy có thể giữ hộp bị cắt thay cho hộp đầy đủ ở tile bên cạnh. Mã hiện tại hạ điểm các hộp sát mép trong và ưu tiên bản sao nằm xa biên tile hơn. Phần chồng lấn 94 pixel tạo điều kiện để pad bị cắt ở tile này được quan sát đầy đủ hơn ở tile kế tiếp; hiệu quả này vẫn phụ thuộc kích thước pad trong cấu hình ảnh đã chọn.
+
+Em hiểu thêm rằng ghép tile là một phần của thuật toán phát hiện hoàn chỉnh. Chỉ đánh giá từng tile riêng lẻ chưa phản ánh đầy đủ chất lượng crop của cả hàng; phải kiểm tra cả việc chuyển tọa độ, chọn hộp tại đường nối và loại phát hiện trùng.
+
+\subsubsection{Khớp lưới pad, xác định điểm neo và ổn định hộp crop}
+Sau ghép tile, kết quả được đưa vào bước giải hình học. Mã C hiện tại ước lượng bước từ các khoảng cách tâm, dùng các giả thuyết điểm neo để chọn tập phù hợp với lưới khoảng cách đều, rồi tinh chỉnh bằng bình phương tối thiểu. Dạng mô hình là
+\begin{equation}
+  x_k=x_0+kp,\qquad y_k=y_0+ks,
+\end{equation}
+với $p$ là bước theo phương ngang, $s$ là độ thay đổi tọa độ dọc theo chỉ số pad. Thành phần $s$ giữ lại độ nghiêng của hàng thay vì buộc mọi tâm nằm trên cùng một đường ngang~\cite{firmware}.
+
+Để chọn 21 vị trí quan tâm, hệ thống cần điểm neo. Dùng pad ngoài cùng bên trái làm pad đầu tiên có thể sai khi đầu ảnh chứa dummy hoặc khi một pad đầu hàng không được phát hiện. Phương án hoàn thiện dùng thêm dấu in và đặc điểm dây nối. Ở mã hiện tại, khi dấu in đủ tin cậy và FOV đã xác định, vị trí dấu được ưu tiên để đặt mốc; nếu thiếu thông tin đó, chương trình dùng các quy tắc dự phòng dựa trên đầu dãy pad có dây và phía có dummy.
+
+Việc nhận dạng FOV phục vụ quy đổi sang số pad trên linh kiện: FOV 1 ứng với pad 1--21, FOV 2 ứng với pad 33--53. Hai nguồn dấu hiệu gồm phía xuất hiện dummy và phía xuất hiện dấu in. Khi chưa xác định chắc chắn, hệ thống có thể giữ nhãn vị trí tương đối thay vì gán một số pad có vẻ hợp lý nhưng sai. Những quy tắc này cho thấy đánh số là một nhiệm vụ riêng, không đồng nhất với phát hiện đủ 21 hộp.
+
+Sau khi xác định các vị trí có phát hiện, chương trình khớp đường tâm theo chỉ số slot, loại ngoại lệ và lấy trung vị kích thước để tạo hộp ổn định cho hiển thị và crop. Điều cần giữ là cờ \texttt{present}: tọa độ suy ra từ lưới giúp biểu diễn vị trí kỳ vọng, nhưng không được làm một vị trí thiếu trở thành pad có mặt. Hộp của vị trí thiếu có thể dùng để chỉ chỗ cần kiểm tra; vòng phân loại chỉ xử lý pad có phát hiện phù hợp.
+
+Các kiểm tra về số phát hiện, số điểm phù hợp lưới, bước pad và số slot được ghép tạo thành nhánh từ chối. Khi hàng pad không đủ tin cậy, chương trình báo \reject{} để kiểm tra thủ công. Đối với em, đây là một thay đổi quan trọng trong tư duy: đầu ra cần bao gồm cả trường hợp không đủ cơ sở kết luận, thay vì cố tạo đủ 21 crop cho mọi ảnh.
+
+\subsubsection{Thống nhất crop với Model 2 và cách hiển thị}
+Đầu ra có ích của Model 1 là vùng ảnh đúng trong ảnh RGB ban đầu. Ảnh xám được sử dụng cho định vị để giảm phụ thuộc màu tổng thể, nhưng crop cho Model 2 vẫn lấy từ ảnh RGB gốc vì màu và biến thiên bề mặt có thể chứa dấu hiệu lỗi.
+
+Trong firmware hiện tại, hộp theo tọa độ strip được cộng gốc ROI để trở về tọa độ frame. Vùng cắt được nới thêm 15\% bề rộng ở mỗi bên ngang và 15\% chiều cao ở mỗi bên dọc, chặn trong biên ảnh rồi resize bằng nội suy song tuyến tính về $128\times128$. Sau đó, phần tiền xử lý của Model 2 chuẩn hóa theo giao diện đã thống nhất. Đây là phương án crop hiện hành; chuỗi Otsu--Smart Crop--xoay cục bộ ở phần trước là quá trình thử nghiệm, không phải toàn bộ chuỗi đang chạy trên board~\cite{firmware}.
+
+Qua việc đối chiếu, em thấy rằng giống kích thước $128\times128$ chưa đủ để hai đường xử lý tương đương. Cùng một hộp nhưng dùng nội suy lân cận gần nhất thay cho song tuyến tính có thể tạo ra nội dung pixel khác nhau. Thứ tự kênh, cách làm tròn, cách chặn biên và cách chuẩn hóa cũng cần được ghi rõ. Vì vậy, vùng crop cần được kiểm tra bằng ảnh trung gian trước khi quy kết sai khác về mô hình phân loại.
+
+Việc hiển thị cũng cần cùng một chuỗi biến đổi tọa độ. Với khung hình $1920\times1080$ được đưa vào vùng $800\times450$ trên LCD $800\times480$, phải cộng độ lệch dọc của vùng hiển thị. Nếu nền ảnh và khung pad dùng hai gốc tọa độ khác nhau, người quan sát sẽ thấy hộp bị lệch dù giá trị tọa độ phát hiện trong ảnh gốc có thể vẫn đúng. Phần này được phối hợp với thành viên phụ trách giao diện; nó củng cố yêu cầu của em về việc thống nhất hệ tọa độ từ đầu đến cuối.
+
+\subsubsection{Đánh giá sau lượng tử hóa và phối hợp triển khai}
+Một kinh nghiệm quan trọng của dự án là kết quả FP32 tốt chưa bảo đảm tọa độ INT8 đủ chính xác. Trong quá trình hoàn thiện chung, có hai loại vấn đề cần phân biệt. Loại thứ nhất là sai hỏng rõ ràng ở điểm tin cậy khi xử lý lượng tử phần cuối mạng, dẫn tới phát hiện không dùng được. Loại thứ hai khó thấy hơn: vẫn tìm được pad, nhưng hộp bị lệch hoặc sai kích thước~\cite{issues,model1report}.
+
+Đầu giải mã của YOLOv8 sử dụng phân bố rời rạc cho khoảng cách tới các cạnh hộp. Với 16 mức trong cấu hình này, một khoảng cách được tính theo dạng
+\begin{equation}
+  d=\sum_{j=0}^{15}j\,p_j,\qquad \sum_{j=0}^{15}p_j=1.
+\end{equation}
+Nếu lượng tử hóa làm sai phân bố $p_j$, kỳ vọng $d$ có thể trôi dù mô hình vẫn cho điểm phát hiện đủ cao. Điều đó giải thích vì sao kiểm tra số lượng và AP50 chưa đủ để bảo vệ chất lượng crop.
+
+Phương án triển khai của nhóm giữ thân mạng tính toán INT8, đồng thời giữ phần giải mã nhạy cảm ở float. Vì vậy, mô hình phải được mô tả là \emph{INT8 kết hợp phần giải mã DFL float}; không thể coi toàn bộ mạng đều INT8 hoặc mọi phép toán đều chạy trên NPU. Hồ sơ dự án ghi nhận phương án này khôi phục độ khít hộp và đổi lại tăng khoảng 34 ms cho ba tile trong phép so sánh khi đó~\cite{plan}.
+
+Đối với phần việc cá nhân, em nhận ra trách nhiệm bàn giao Model 1 gồm cả cấu hình tiền xử lý, kiểu dữ liệu, kích thước tensor và tiêu chí đánh giá sau chuyển đổi. Firmware hiện tại dùng đầu vào U8 theo bố trí CHW, ba kênh cùng mang giá trị xám; kích thước một đầu vào là $3\times256\times640=491.520$ byte. Ghi cùng dữ liệu theo HWC hoặc tích hợp nhầm mô hình $320\times320$ đều có thể làm pipeline sai dù tên tệp vẫn là YOLO. Vì vậy, giao diện phải được đối chiếu từ metadata và mã sinh, thay vì dựa vào tên mô hình~\cite{firmware}.
+
+\subsection{Đóng góp cá nhân}
+Đóng góp chính của em là xây dựng và phát triển công đoạn đưa ảnh tổng thể về các vùng pad có thể kiểm tra. Ở phần học sâu, em phụ trách thử nghiệm và huấn luyện YOLOv8n, tìm hiểu cấu trúc nhãn, kiểm tra đầu ra hộp giới hạn và lựa chọn cách tổ chức nhiệm vụ phát hiện. Ở phần xử lý ảnh, em phát triển các thuật toán kiểm tra khoảng cách, bù nghiêng cục bộ, tách thân pad khỏi dây nối và lọc nhiễu theo kích thước.
+
+Một đóng góp khác là khảo sát các hướng giảm tài nguyên, gồm FOMO và phát hiện marker kết hợp tính vị trí theo hình học. Các thử nghiệm không được giữ nguyên trong phương án cuối vẫn có giá trị, vì giúp xác định những điều kiện không thể bỏ qua: độ phân giải cần đủ để phân biệt các pad sát nhau; cần bằng chứng về pad thực sự có mặt; một điểm neo đơn lẻ không giải quyết hết bài toán thiếu pad.
+
+Trong phối hợp với nhóm, phần việc của em tạo cơ sở cho công đoạn xây dựng dữ liệu crop và phân loại bề mặt. Em tập trung làm rõ chất lượng vùng cắt, cách đánh số và nguyên nhân gây lệch, đồng thời tiếp thu yêu cầu từ phía firmware để đầu ra mô hình có thể tích hợp. Chuỗi triển khai hoàn chỉnh, gồm các quy tắc hình học đã được hoàn thiện trên C, hai mô hình và hiển thị trên board, là sản phẩm phối hợp của nhóm.
+
+\subsection{Kết quả thực hiện và đánh giá}
+
+\subsubsection{Kết quả phát hiện và định vị trên bộ test}
+Căn cứ chính để đánh giá Model 1 là báo cáo ngày 22/09/2026, sử dụng 177 tile test với 1.583 pad gán nhãn. Phép đo chạy bằng ONNX Runtime trên PC, dùng ngưỡng confidence 0,35, NMS IoU 0,40 và ghép đúng với nhãn khi IoU ít nhất 0,5. Bảng~\ref{tab:metrics} ghi lại các kết quả tương ứng~\cite{model1report}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{So sánh ba biến thể Model 1 trên cùng bộ test.}\label{tab:metrics}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Chỉ số & Float & INT8 toàn bộ & INT8 + DFL float \\
+\midrule
+TP / FP / FN & 1583 / 40 / 0 & 1583 / 40 / 0 & 1583 / 41 / 0 \\
+Precision & 0,975 & 0,975 & 0,975 \\
+Recall & 1,000 & 1,000 & 1,000 \\
+AP50 & 1,000 & 0,980 & 1,000 \\
+AP50--95 & 0,948 & 0,687 & 0,946 \\
+IoU trung bình & 0,958 & 0,858 & 0,957 \\
+Độ lệch chuẩn sai số tâm $x$ (px) & 0,78 & 2,74 & 0,78 \\
+Độ lệch chuẩn sai số bề rộng (px) & 1,41 & 4,56 & 1,43 \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{minipage}{\linewidth}\footnotesize
+AP50 làm tròn đến ba chữ số thập phân. Sai số tâm và bề rộng được đo trên 1.408 pad nguyên ghép đúng với nhãn. Đây là kết quả suy luận trên PC của các biến thể mô hình, không phải phép đo toàn bộ tập test trên NPU.
+\end{minipage}
+\end{table}
+
+Kết quả cho thấy ba biến thể đều tìm được các pad đã gán nhãn trong bộ test, nhưng độ chính xác tọa độ khác nhau đáng kể. Giữ phần DFL ở float đưa AP50--95 từ 0,687 lên 0,946, gần mức 0,948 của mô hình float. Đây là kết quả có ý nghĩa trực tiếp với nhiệm vụ crop em phụ trách: chất lượng định vị được bảo toàn tốt hơn trong khi thân mạng vẫn hưởng lợi từ lượng tử hóa.
+
+Với bản INT8 + DFL float, 41 phát hiện thừa được báo cáo là các phần pad hẹp tại mép tile chưa có nhãn tương ứng. Số này vẫn phải được tính vào FP của giao thức đánh giá đã sử dụng; không nên bỏ qua để tuyên bố precision tuyệt đối. Trong triển khai, vùng chồng lấn và quy tắc ưu tiên hộp giúp xử lý tình huống đó. Kết quả trên bộ test cũng chưa chứng minh không bỏ sót pad trong mọi điều kiện ánh sáng, mức ăn mòn hoặc loại linh kiện mới.
+
+\subsubsection{Kết quả tích hợp và giới hạn của lần kiểm thử cuối}
+Biên bản kiểm thử ngày 20/11/2026 cho thấy chuỗi UART--Model 1--hình học--Model 2--LCD thực hiện được trên board sau khi khởi động từ NOR. Ảnh thử được chuẩn hóa về RGB888 $1920\times1080$, có 6.220.800 byte. Log ghi nhận vùng strip có tâm $(960,414)$, phát hiện theo ba tile lần lượt 7/10/10, ghép còn 24 hộp, khớp hàng thành công và xác định đủ 21/21 vị trí quan tâm trong FOV 1~\cite{hardware}.
+
+Thời gian được ghi cho nhóm Model 1 và hình học là 266 ms; Model 2 là 201 ms, tổng hai nhóm 467 ms. Mốc 266 ms bao gồm trích tile, suy luận, hậu xử lý và giải hình học trong vùng đo của firmware; không phải toàn bộ thời gian từ lúc bắt đầu gửi ảnh. Thời gian host ghi cho lần chạy là khoảng 75,7 giây, có phần truyền ảnh UART và chờ giao thức. Việc tách hai loại thời gian giúp đánh giá đúng hiệu năng của thuật toán và giới hạn của phương án cấp ảnh.
+
+Board trả về 18 \good{} và 3 \aoiNG{} ở lần thử này. Đây là đầu ra của Model 2, không phải phép kiểm chứng độ chính xác phân loại vì lần thử không đi kèm bộ nhãn chuẩn để chấm điểm. Tương tự, 21/21 vị trí của một ảnh xác nhận khả năng vận hành pipeline ở trường hợp đó, không thay thế một đánh giá recall trên nhiều mẫu.
+
+Đối với cá nhân em, kết quả quan trọng nhất là công đoạn phát hiện và crop đã trở thành một mắt xích có thể sử dụng trong chuỗi AOI hoàn chỉnh. Tuy nhiên, mức độ hoàn thiện cần được hiểu là đã triển khai và kiểm thử chức năng với phạm vi ghi nhận; để đánh giá khả năng áp dụng rộng hơn vẫn cần dữ liệu đa dạng và phép đo có nhãn chuẩn trên cấu hình camera thực tế.
+
+\section{KẾT QUẢ THU HOẠCH CÁ NHÂN}
+
+\subsection{Kiến thức chuyên môn}
+
+\subsubsection{Hiểu mô hình phát hiện theo yêu cầu đầu ra của hệ thống}
+Trước quá trình thực hiện, cách nhìn của em chủ yếu tập trung vào việc huấn luyện một mô hình để nhận ra pad. Sau dự án, em hiểu đầu ra của bộ phát hiện phải được đánh giá theo công đoạn sử dụng nó. Với AOI, một hộp đủ IoU để tính là phát hiện đúng chưa chắc đã đủ ổn định để crop bề mặt. Vì vậy, đối tượng cần tối ưu không chỉ là chỉ số nhận diện, mà còn là nội dung ảnh thực sự đến tay bộ phân loại.
+
+Em nắm rõ hơn sự khác nhau giữa phát hiện đối tượng, xác định thứ tự và phân loại chất lượng. Một pad được nhận ra trong ảnh không đồng nghĩa nó thuộc tập 21 pad cần kiểm tra; một vị trí đủ điều kiện hình học không đồng nghĩa có pad; và một pad có mặt không đồng nghĩa bề mặt đạt yêu cầu. Tách các câu hỏi này giúp kiến trúc đơn giản hơn và việc phân tích lỗi rõ ràng hơn.
+
+\subsubsection{Hiểu vai trò của chất lượng nhãn và tổ chức dữ liệu}
+Thông qua giai đoạn hai lớp wired/unwired và phương án một lớp pad, em nhận ra nhãn phản ánh cách định nghĩa bài toán. Nếu quy tắc chọn đối tượng chủ yếu dựa vào vị trí trên linh kiện, ép mạng học quy tắc đó qua dấu hiệu bề ngoài có thể làm tăng độ phức tạp không cần thiết. Cần mô tả rõ phần nào là nhận biết thị giác, phần nào là quy luật cấu trúc.
+
+Em cũng hiểu nguy cơ rò rỉ dữ liệu khi tạo nhiều tile hoặc crop từ một ảnh. Hai vùng ở hai tập khác nhau vẫn có thể chứa cùng một pad hoặc cùng điều kiện nền, làm chỉ số đánh giá lạc quan. Đơn vị chia tập do đó phải gắn với nguồn ảnh trước khi tạo các mẫu con. Khi chuyển sang nguồn dữ liệu lớn hơn, còn cần xem xét đơn vị mẫu vật và phiên chụp, thay vì cho rằng chia theo tên ảnh luôn đủ độc lập.
+
+\subsubsection{Hiểu cách kết hợp học sâu và hình học}
+Các phép tính trung vị, bước pad, đường tâm và điểm neo cho em thấy một quy luật đơn giản có thể bổ sung hiệu quả cho mạng học sâu. Mạng xử lý biến thiên hình ảnh; hình học kiểm tra và ổn định các kết quả của mạng. Sự kết hợp phù hợp giúp giảm phụ thuộc vào từng hộp dự đoán đơn lẻ.
+
+Tuy vậy, em không còn xem hình học như một cách buộc dữ liệu phải đúng với mẫu mong đợi. Khi pad bị thiếu, khớp lưới phải giữ lại khoảng trống; khi ảnh nằm ngoài phạm vi giả thiết, hệ thống phải từ chối hoặc yêu cầu kiểm tra. Đây là cơ sở để sử dụng tri thức chuyên ngành mà không che khuất tình trạng thực tế của ảnh.
+
+\subsubsection{Hiểu yêu cầu riêng của AI trên thiết bị nhúng}
+Quá trình triển khai giúp em hiểu rằng mô hình nhỏ về trọng số chưa chắc đã phù hợp với thiết bị. Còn phải xét kích thước đầu vào, bộ nhớ kích hoạt, bộ đệm trung gian, kiểu dữ liệu, phép toán được tăng tốc và chi phí của các bước ngoài mạng. Phương án chia ba tile thể hiện sự cân đối giữa chi tiết ảnh và tài nguyên xử lý.
+
+Em hiểu rõ hơn sự khác biệt giữa lượng tử hóa thành công về mặt công cụ và bảo toàn chất lượng đầu ra. Trường hợp DFL cho thấy một thay đổi số học nhỏ có thể tác động rõ lên tọa độ. Việc chấp nhận một phần tính toán float để bảo vệ chất lượng crop là lựa chọn kỹ thuật có cơ sở khi được đặt cạnh yêu cầu thời gian và tài nguyên của hệ thống.
+
+\subsection{Kỹ năng kỹ thuật}
+
+\subsubsection{Xây dựng và theo dõi thực nghiệm huấn luyện}
+Em phát triển được quy trình làm việc từ kiểm tra dữ liệu, chạy mô hình nền, theo dõi loss, đánh giá checkpoint đến xuất mô hình. Kỹ năng quan trọng thu nhận được là đọc kết quả theo từng thành phần: loss phân lớp, loss định vị và DFL không phản ánh cùng một vấn đề. Khi mAP50 đã bão hòa, việc tiếp tục cải thiện box vẫn có giá trị nếu mục tiêu phía sau là crop chính xác.
+
+Em cũng rút ra yêu cầu quản lý cấu hình gắn với từng lần thử. Một tệp \texttt{best.pt} riêng lẻ không đủ để giải thích mô hình: cần biết tập dữ liệu, số lớp, kích thước đầu vào, cách chia tập, checkpoint và tiền xử lý tương ứng. Các thử nghiệm 100 epoch ban đầu và bản cuối dừng ở epoch 73 là ví dụ cho việc phải giữ lịch sử thay vì gộp mọi kết quả thành một quy trình duy nhất.
+
+\subsubsection{Lập trình xử lý ảnh và phòng ngừa lỗi biên}
+Thông qua crop và bù nghiêng, em rèn được kỹ năng thao tác với ROI, hệ tọa độ, mặt nạ nhị phân và phép biến đổi ảnh. Thao tác tưởng đơn giản như cắt một vùng chữ nhật vẫn cần kiểm tra tọa độ âm, giới hạn ảnh, kích thước bằng không và phần lề thiếu ở mép. Những lỗi này có thể không xuất hiện trên ảnh đẹp nhưng lại làm pipeline dừng ở ảnh khó.
+
+Em học cách sử dụng thống kê bền vững hơn với nhiễu: trung vị kích thước thay cho một hộp đơn lẻ, khớp nhiều tâm thay cho chỉ hai điểm, và loại ngoại lệ trước khi hiệu chỉnh. Kỹ năng này giúp em chuyển từ việc xử lý một ảnh minh họa sang xây dựng thuật toán có thể hoạt động trên một tập ảnh đa dạng hơn.
+
+\subsubsection{Phân tích lỗi bằng dữ liệu trung gian}
+Em hình thành cách kiểm tra theo từng tầng: ảnh nguồn, strip, tile, hộp thô, hộp đã ghép, slot hình học và crop cuối. Nếu một crop sai, trước hết cần xác định nó sai từ tọa độ mô hình, offset tile, điểm neo, phép resize hay cách hiển thị. Việc sửa theo tầng giúp tránh thay đổi nhiều tham số cùng lúc mà không biết yếu tố nào thực sự có tác dụng.
+
+Một trường hợp tiêu biểu là hộp tại mép tile. Nếu chỉ nhìn crop cuối, có thể nhầm lỗi sang mô hình phân loại; nếu kiểm tra hai phát hiện của cùng pad ở hai tile, sẽ thấy một hộp bị cắt và một hộp đầy đủ. Tương tự, hộp vẽ lệch trên LCD cần được kiểm tra phép ánh xạ tọa độ trước khi kết luận YOLO định vị sai.
+
+\subsubsection{Đối chiếu tính nhất quán giữa các môi trường}
+Em có thêm kỹ năng kiểm tra hợp đồng dữ liệu khi chuyển từ Python sang firmware: thứ tự kênh, bố trí CHW/HWC, kiểu U8/INT8/float, tỷ lệ lượng tử, đầu ra của mô hình và cách diễn giải tọa độ. Em hiểu rằng cùng một số byte nhưng bố trí khác nhau tạo thành hai tensor khác nhau về ý nghĩa.
+
+Một hướng kiểm tra có thể tái sử dụng là cố định một ảnh, giữ các crop và tensor trung gian, rồi so sánh giữa các đường chạy trước khi mở rộng thử nghiệm. Điều này đặc biệt hữu ích khi kết quả Model 2 thay đổi sau một thay đổi ở bước crop: cần tách ảnh hưởng của vùng cắt khỏi ảnh hưởng của trọng số và ngưỡng phân loại.
+
+\subsection{Kỹ năng làm việc nhóm}
+
+\subsubsection{Thống nhất giao diện giữa các phần việc}
+Model 1 nằm ở giữa nguồn ảnh và Model 2 nên công việc của em liên quan trực tiếp đến hai phía. Em học được cách trao đổi bằng giao diện cụ thể: ảnh đưa vào có kích thước nào, tọa độ được tính theo tile hay frame, hộp có bao dây không, phần lề bao nhiêu, pad thiếu được biểu diễn ra sao và thứ tự crop ứng với số pad nào.
+
+Những mô tả này cần đi kèm ảnh ví dụ và kết quả trung gian. Chỉ nói ``đã crop xong'' hoặc ``mô hình chạy tốt'' chưa đủ để thành viên tiếp theo sử dụng đúng. Một crop thay đổi tỷ lệ hoặc phần lề có thể kéo theo thay đổi dữ liệu huấn luyện và kết quả phân loại; do đó, cần thông báo thay đổi trước khi tích hợp.
+
+\subsubsection{Trao đổi và đánh giá dựa trên bằng chứng}
+Qua các sai lệch khi ghép và hiển thị, em hiểu rằng lỗi của sản phẩm chung không nhất thiết thuộc đúng nơi biểu hiện ra lỗi. Khi cùng xem ảnh, log và thông số tọa độ, nhóm có thể phân biệt lỗi phát hiện với lỗi biến đổi tọa độ hoặc lỗi tiền xử lý. Cách trao đổi này giúp xác định nhiệm vụ sửa cụ thể và giảm việc điều chỉnh mô hình chỉ vì một hiện tượng chưa được phân tích.
+
+Em cũng học cách ghi nhận đúng phạm vi đóng góp. Em phụ trách Model 1 và thuật toán crop; các thành viên khác phụ trách những phần quan trọng như bộ phân loại và nền tảng nhúng. Báo cáo kết quả cần thể hiện mối liên hệ đó: nêu rõ sản phẩm cá nhân, mô tả những gì đã phối hợp và sử dụng kết quả tích hợp như bằng chứng của toàn hệ thống.
+
+\subsubsection{Tổ chức bàn giao có khả năng kiểm tra lại}
+Một phần việc chỉ thực sự dễ bàn giao khi người nhận có thể biết phải dùng phiên bản nào và đánh giá lại bằng cách nào. Qua dự án, em nhận thấy cần đi kèm trọng số với mô tả dữ liệu đầu vào, cấu hình tiền xử lý, ví dụ đầu ra, quy tắc crop và giới hạn đã biết. Việc giữ báo cáo thực nghiệm và log kiểm thử giúp nhóm phân biệt kết quả của bản cũ với bản đã sửa.
+
+\subsection{Khó khăn và hạn chế}
+
+\subsubsection{Ảnh biến thiên và ranh giới pad không ổn định}
+Khó khăn đầu tiên là ảnh không có cùng độ sáng và màu nền; một số pad bị rỗ hoặc mất biên rõ ràng. Các phương pháp dựa vào độ sáng hoặc diện tích có thể nhầm vùng lỗi với ranh giới hình học. Thuật toán Smart Crop cần mặt nạ và giới hạn vùng tìm để giảm nhầm, nhưng các ngưỡng cố định vẫn có nguy cơ không phù hợp khi thay đổi ảnh.
+
+Em rút ra rằng các giải pháp kinh nghiệm phải được đặt trong phạm vi điều kiện rõ ràng. Chưa có cơ sở để khẳng định kernel $5\times5$, ngưỡng 85\% hay tỷ lệ hình học của mẫu ban đầu là tối ưu cho mọi camera và mọi linh kiện. Chúng cần được đánh giá lại bằng các trường hợp biên và ảnh có nhãn.
+
+\subsubsection{Khó cân bằng độ chính xác crop với tài nguyên}
+Mô hình và xử lý ảnh phải giữ được chi tiết nhỏ nhưng vẫn phù hợp giới hạn bộ nhớ, thời gian của thiết bị. Giảm kích thước ảnh quá mạnh làm các pad sát nhau khó tách; dùng ảnh lớn hoặc xoay toàn khung lại tăng chi phí. Các thử nghiệm FOMO, marker và crop cục bộ giúp em nhìn rõ những đánh đổi này, thay vì chỉ so sánh tên kiến trúc hoặc số tham số.
+
+Phương án cuối sử dụng ba tile và giải mã kết hợp INT8--float là một điểm cân bằng cho cấu hình hiện tại. Nó vẫn phụ thuộc bước pad, kích thước vùng quan sát và điều kiện ảnh; không phải một thiết kế có thể giữ nguyên khi thay độ phóng đại hoặc thay loại linh kiện.
+
+\subsubsection{Giới hạn của bằng chứng đánh giá}
+Bộ test có nhãn cho phép so sánh các biến thể Model 1, nhưng suy luận được thực hiện trên PC. Kết quả định vị trên PC không tự động chứng minh NPU cho mọi mẫu đầu ra giống hệt. Lần kiểm thử board cuối xác nhận pipeline trên một ảnh, chưa phải đánh giá đầy đủ trên nhiều mẫu vật và nhiều điều kiện chụp.
+
+Ngoài ra, các phần pad tại mép tile chưa được gán nhãn đồng nhất làm precision chịu ảnh hưởng bởi chính sách nhãn. Cần giữ cách tính nhất quán, giải thích nguồn FP và bổ sung quy tắc nhãn cho lần đánh giá sau. Số liệu từ lịch sử huấn luyện, phép đo ONNX và log board cũng không được so trực tiếp nếu khác tập dữ liệu, ngưỡng hoặc phạm vi thời gian.
+
+Một giới hạn chuyên môn khác là từ ảnh đơn lẻ khó phân biệt tuyệt đối giữa pad mất thật và pad không quan sát được. Hệ thống cần giữ trạng thái nghi ngờ hoặc kiểm tra thủ công, thay vì gắn nhãn lỗi vật lý chỉ từ việc không có hộp phát hiện.
+
+\subsection{Bài học kinh nghiệm}
+
+\subsubsection{Đặt tiêu chí chấp nhận theo nhiệm vụ cuối}
+Bài học lớn nhất của em là phải xác định đầu ra sẽ được sử dụng như thế nào trước khi chọn chỉ số đánh giá. Với công đoạn em phụ trách, yêu cầu là crop đúng vùng bề mặt và giữ được định danh vị trí. Do đó, bộ tiêu chí cần bao gồm phát hiện, độ khít hộp, sự ổn định sau ghép tile và độ nhất quán của crop, thay vì chỉ đặt một mục tiêu mAP50.
+
+Trường hợp INT8 toàn bộ là minh chứng rõ: recall trên bộ test không đổi nhưng sai số vị trí tăng. Nếu không đo thêm AP50--95 và sai số tọa độ, kết quả đó dễ bị xem là đã đạt. Em rút ra yêu cầu phải kiểm chứng lại ngay đại lượng mà công đoạn sau sử dụng.
+
+\subsubsection{Giữ thông tin gốc và phân biệt dữ liệu với giả thiết}
+Mặt nạ dùng để tìm biên có thể được làm sạch, nhưng ảnh nguồn phải bảo toàn dấu hiệu bề mặt. Tọa độ có thể được ổn định bằng hình học, nhưng sự hiện diện phải có bằng chứng phát hiện. Đây là hai nguyên tắc giúp tránh tạo ra một đầu ra trông hợp lý nhưng làm mất thông tin thực tế.
+
+Tương tự, marker và bước pad là nguồn hỗ trợ định vị, không phải chứng cứ để kết luận đủ pad. Khi giả thiết không còn đúng, thuật toán cần bộc lộ sự không chắc chắn qua cảnh báo hoặc nhánh từ chối.
+
+\subsubsection{Thay đổi có kiểm soát và kiểm tra hồi quy}
+Một thay đổi về nhãn, lề crop hoặc nội suy có thể ảnh hưởng đến cả pipeline. Em rút ra cách làm phù hợp là giữ một tập ảnh kiểm tra cố định, so sánh đầu ra trước và sau thay đổi, ghi lại nguyên nhân và tiêu chí chấp nhận. Khi chưa xác định nguồn lỗi, cần giữ nguyên các thành phần khác để kết quả thử có thể giải thích được.
+
+Quá trình này cũng cần phiên bản rõ ràng cho dữ liệu, mô hình và tiền xử lý. Nếu trọng số mới dùng quy tắc crop mới nhưng firmware vẫn giữ quy tắc cũ, việc có tệp mô hình đúng không đủ để bảo đảm kết quả đúng.
+
+\subsubsection{Ưu tiên khả năng giải thích và kiểm tra lại}
+Em nhận thấy một thuật toán dễ quan sát trạng thái trung gian thường dễ hoàn thiện hơn. Các thông tin như số phát hiện từng tile, hộp sau ghép, bước pad, điểm neo, số slot có mặt và ảnh crop giúp giải thích vì sao hệ thống ra kết quả. Những thông tin này cần được lưu phục vụ kỹ thuật, trong khi giao diện sử dụng chỉ cần thể hiện rõ trạng thái kiểm tra.
+
+Sau dự án, tiêu chuẩn làm việc của em không còn dừng ở ``chạy được trên một ảnh''. Em hướng tới việc nêu được điều kiện hoạt động, trường hợp thất bại, bằng chứng kiểm thử và cách người khác tái kiểm tra. Đây là kết quả thu hoạch có giá trị lâu dài đối với các công việc thị giác máy tính và AI nhúng tiếp theo.
+
+\section{ĐỊNH HƯỚNG PHÁT TRIỂN}
+
+\subsection{Đề xuất cải tiến hệ thống}
+Hướng ưu tiên là xây dựng bộ test có nhãn từ đúng camera, ánh sáng và mẫu linh kiện sử dụng thực tế, tách theo mẫu vật hoặc phiên chụp khi cần. Với Model 1, nên chuẩn hóa quy tắc gán nhãn phần pad bị cắt ở mép tile và đánh giá đồng thời AP50--95, sai số tọa độ, tỷ lệ crop hợp lệ, sai số đánh số và phát hiện thiếu.
+
+Về thuật toán, cần kiểm tra khả năng thích ứng bước pad và vùng tìm khi đổi độ phóng đại; bổ sung ảnh khó cho các trường hợp ăn mòn, mất marker, thiếu pad ở hai đầu và hàng nghiêng. Các trường hợp không đủ cơ sở phải được ghi nhận riêng để kiểm tra thủ công. Về tích hợp, nên duy trì tập kiểm tra hồi quy từ ảnh nguồn đến crop và tensor, đồng thời đánh giá lại thời gian, bộ nhớ sau mỗi thay đổi. Kiểm thử với camera thực tế là bước riêng cần thực hiện sau các kết quả dùng ảnh UART.
+
+\subsection{Định hướng phát triển bản thân}
+Em dự định củng cố kiến thức về phát hiện đối tượng, định vị chính xác, đánh giá mô hình và thiết kế dữ liệu. Song song, em cần học sâu hơn về lượng tử hóa, cấu trúc tensor, tối ưu xử lý ảnh và cách phân tích tài nguyên trên vi điều khiển. Về phương pháp làm việc, em tiếp tục rèn thói quen quản lý thực nghiệm, ghi nhận bằng chứng và bàn giao phần mềm có thể kiểm tra lại, để từng bước đảm nhiệm tốt hơn một công đoạn AI từ dữ liệu đến thiết bị.
+
+\section*{KẾT LUẬN}
+\addcontentsline{toc}{section}{KẾT LUẬN}
+Dự án AOI giúp em trải nghiệm một chuỗi công việc hoàn chỉnh hơn việc huấn luyện mô hình độc lập: xác định nhiệm vụ, chuẩn bị dữ liệu, xây dựng YOLOv8n, phát triển crop pad và phối hợp đưa kết quả vào pipeline chung. Phần việc của em góp phần tạo ra các vùng pad có vị trí và nội dung phù hợp cho kiểm tra bề mặt.
+
+Kết quả Model 1 cho thấy khả năng phát hiện tốt trên bộ test đã đánh giá; phương án INT8 kết hợp DFL float giữ chất lượng định vị gần mô hình float. Lần kiểm thử board cuối xác nhận chuỗi xử lý vận hành với ảnh thử và định vị đủ 21 vị trí quan tâm. Bên cạnh các kết quả đó, em nhận thức rõ phạm vi kiểm chứng và nhu cầu bổ sung đánh giá trên dữ liệu camera thực tế.
+
+Thu hoạch quan trọng nhất của em là tư duy thiết kế theo mục tiêu sử dụng đầu ra: mô hình phải đi cùng dữ liệu, hình học, tiền xử lý và tiêu chí chấp nhận. Kiến thức và kỹ năng này là nền tảng để em tiếp tục phát triển trong lĩnh vực xử lý ảnh, học máy và hệ thống nhúng.
+
+\clearpage
+\renewcommand{\refname}{TÀI LIỆU THAM KHẢO}
+\addcontentsline{toc}{section}{TÀI LIỆU THAM KHẢO}
+\begin{thebibliography}{99}
+\small
+\bibitem{week5} Tài liệu nội bộ dự án, \emph{Báo cáo tuần 5 -- Train model YOLOv8 và xử lí lỗi logic}, tệp \path{BÁO CÁO TUẦN 5 - AOI_Project.docx}. Sử dụng để đối chiếu giai đoạn thử nghiệm hai lớp và các thuật toán crop ban đầu.
+\bibitem{earlycode} Mã nguồn thử nghiệm của dự án, \path{yolo_pad_crop/yolo_pad_pipeline.py}, \path{yolo_crop/yolo_pipeline.py}, các tệp \texttt{args.yaml} đi kèm; \path{Marker_Solution/hybrid_marker_yolo.py}. Bản đọc đối chiếu ngày 20/11/2026.
+\bibitem{week7} Tài liệu nội bộ dự án, \emph{Thử nghiệm các phương án khác cho Model Crop Pad}, báo cáo tuần 7, 05/08/2026. Đối chiếu các hướng FOMO và phát hiện marker.
+\bibitem{plan} Nhóm dự án AOI, \emph{AOI Plan}, bản Word \path{AOI_Plan_updated.docx} trong thư mục \path{BaoCao_AOI}, cập nhật giai đoạn tháng 09/2026. Sử dụng cho kiến trúc, dữ liệu và lịch sử hoàn thiện; các trạng thái triển khai được đối chiếu lại với mã nguồn và log tháng 11/2026.
+\bibitem{model1report} Nhóm dự án AOI, \emph{Đánh giá Model 1 -- YOLOv8n phát hiện pad}, 22/09/2026, \path{BaoCao_DanhGia_Model1.docx}. Nguồn chính của số liệu huấn luyện và bảng so sánh 177 tile test.
+\bibitem{issues} Nhóm dự án AOI, \emph{Báo cáo lỗi chi tiết} và \emph{Báo cáo khó khăn và cách khắc phục}, các bản Word \path{BaoCao_Loi_ChiTiet.docx}, \path{BaoCao_KhoKhan_VaCachKhacPhuc.docx}. Đối chiếu với lịch sử sửa đầu ra mô hình, ghép tile và crop.
+\bibitem{firmware} Mã nguồn firmware bàn giao, \path{SourceCode/Application/STM32N6570-DK/}: \path{AOI/aoi_geometry.c}, \path{AOI/aoi_geometry.h}, \path{AOI/aoi_model2.c}, \path{Src/aoi_capture.c}, \path{Src/main.c}, \path{Inc/app_config.h}; cùng metadata \path{SourceCode/Model/STM32N6570-DK/stai_network.h}. Bản đối chiếu ngày 20/11/2026.
+\bibitem{hardware} Nhóm dự án AOI, hồ sơ \path{Binary_AOI_Model2_20261102/}: \path{installation_record_20261120.json}, \path{hardware_test_20261120/AOI_Model2_Coldboot_20261120.log}, \path{hardware_test_20261120/AOI_Model2_Image_Test_20261120.log} và tệp JSON tương ứng, 20/11/2026. Phạm vi: kiểm thử chức năng trên một ảnh sau khởi động từ NOR.
+\bibitem{ultralytics} Ultralytics, \emph{Explore Ultralytics YOLOv8}; \emph{Model Export with Ultralytics YOLO}. \url{https://docs.ultralytics.com/models/yolov8/}; \url{https://docs.ultralytics.com/modes/export/}. Truy cập 20/11/2026.
+\bibitem{gfl} X.~Li và cộng sự, \emph{Generalized Focal Loss: Learning Qualified and Distributed Bounding Boxes for Dense Object Detection}, 2020. \url{https://arxiv.org/abs/2006.04388}.
+\bibitem{stboard} STMicroelectronics, \emph{STM32N6570-DK -- Discovery kit with STM32N657X0 MCU}, data brief. \url{https://www.st.com/resource/en/data_brief/stm32n6570-dk.pdf}. Truy cập 20/11/2026.
+\bibitem{stedgeai} STMicroelectronics, \emph{Getting started -- How to evaluate a model on STM32N6 development board}, tài liệu ST Edge AI Core. \url{https://stm32ai-cs.st.com/assets/embedded-docs/stneuralart_getting_started.html}. Tham khảo quy trình triển khai; phiên bản tài liệu trực tuyến không dùng để suy ra phiên bản compiler của mô hình trong dự án. Truy cập 20/11/2026.
+\end{thebibliography}
+
+\clearpage
+\section*{PHỤ LỤC}
+\addcontentsline{toc}{section}{PHỤ LỤC}
+
+\subsection*{A. Sơ đồ xử lý và giao diện crop hiện tại}
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,text width=12.4cm,inner sep=6pt,font=\small},
+  arr/.style={-{Stealth[length=2mm]},thick},node distance=4mm]
+  \node[box,fill=gray!8] (a) {Frame RGB888 $1920\times1080$ trong PSRAM; giữ ảnh nguồn};
+  \node[box,fill=blue!6,below=of a] (b) {Chọn vùng hàng pad $1732\times256$; ảnh xám cho định vị\\Ba tile $640\times256$, đầu vào U8 CHW, ba kênh xám giống nhau};
+  \node[box,fill=blue!6,below=of b] (c) {YOLOv8n một lớp pad $\times3$; đổi về tọa độ strip\\Ghép tile, xử lý mép, lọc trùng và khớp lưới};
+  \node[box,fill=green!6,below=of c] (d) {Xác định điểm neo, FOV và 21 slot; giữ trạng thái hiện diện\\Nếu hợp lệ: tạo hộp ổn định theo đường tâm và kích thước trung vị};
+  \node[box,fill=green!6,below=of d] (e) {Với slot có pad: tọa độ strip $\to$ frame, nới lề 15\% mỗi phía\\Crop từ RGB gốc, chặn biên, resize song tuyến tính $128\times128$};
+  \node[box,fill=orange!8,below=of e] (f) {Model 2 phân loại bề mặt; ánh xạ kết quả lên LCD\\\good{}: khung xanh; \aoiNG{}: khung đỏ; thiếu vị trí và từ chối xử lý được báo riêng};
+  \draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);\draw[arr] (d)--(e);\draw[arr] (e)--(f);
+\end{tikzpicture}
+\end{center}
+Sơ đồ mô tả đường xử lý hợp lệ. Khi hình học không đạt điều kiện, chương trình đi nhánh kiểm tra thủ công. Vị trí \missing{} không được tạo thành một crop pad có mặt. Ở firmware hiện tại, các pad có mặt vẫn có thể được phân loại khi hàng có một số vị trí thiếu; đây là khác biệt so với quy tắc dừng toàn bộ Model 2 trong kế hoạch cũ.
+
+\subsection*{B. Các mốc và số liệu cần phân biệt khi sử dụng báo cáo}
+\begin{tabularx}{\linewidth}{@{}p{4cm}Y@{}}
+\toprule
+Nội dung & Cách diễn giải \\
+\midrule
+100 epoch, batch 16 & Cấu hình đặt trong chương trình thử nghiệm ban đầu; không phải số epoch đã chạy của checkpoint cuối. \\
+73 epoch, tốt nhất ở 43 & Lịch sử huấn luyện Model 1 được báo cáo ngày 22/09/2026. \\
+1.161 tile, 10.320 hộp & Quy mô dữ liệu Model 1 được tổng hợp trong kế hoạch dự án. \\
+177 tile, 1.583 pad & Bộ test dùng cho Bảng~\ref{tab:metrics}; đánh giá các biến thể bằng ONNX Runtime trên PC. \\
+21/21 và 266 ms & Kết quả Model 1/hình học của một ảnh trong lần kiểm thử board ngày 20/11/2026. \\
+18 \good{}, 3 \aoiNG{} & Dự đoán của Model 2 ở lần thử; không phải số mẫu đã được xác nhận đúng bằng nhãn chuẩn. \\
+467 ms và 75,7 s & Lần lượt là tổng thời gian hai nhóm xử lý AI được ghi trong log và thời gian host của cả lần gửi/chờ; hai đại lượng có phạm vi khác nhau. \\
+\bottomrule
+\end{tabularx}
+
+\end{document}

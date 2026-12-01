@@ -1,0 +1,23 @@
+Binary da build san - AOI firmware Phase 4 (STM32N6570-DK + camera HY-6110)
+===========================================================================
+Build     : Sep 24 2026 00:11:35, GCC 14.3.1, -O2
+Nguon     : 9ed44ce review: fault reporting, camera-path fixes, dead CSI path out, tools to Tools/  (+ sua tai lieu/script chua commit)
+Model 1   : best_int8_pad_tail_OE_3_3_1  (YOLOv8n, INT8, DFL decode float)
+Model 2   : MobileNetV2-0.5 128x128 GOOD/NG, nguong P(NG) 0.50
+
+Da kiem chung tren phan cung 2026-09-25:
+  chup 1080p 510 ms | Model 1 254 ms, dinh vi 21/21 pad | tu nhan FOV 1
+  Model 2 234 ms -> 0 NG | tong < 1 giay
+
+File                  Nap vao       Ghi chu
+--------------------  ------------  ----------------------------------------
+ai_fsbl.hex           0x70000000    FSBL cua ST, dia chi nam trong file hex
+aoi_app_sign.bin      0x70100000    app da ky, cua so 2.5 MB den 0x70380000
+network_data.hex      0x70380000    trong so Model 1, dia chi trong file hex
+network_cls_data.hex  0x70700000    trong so Model 2, dia chi trong file hex
+aoi_app.elf           SRAM          dung cho che do development (nap vao RAM)
+
+Header cua aoi_app_sign.bin (da kiem):
+  entry point  = 0x34028EC9   (Reset_Handler, bit Thumb)
+  load address = 0x34000400
+  MSP ban dau  = 0x34005F6D

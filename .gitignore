@@ -1,0 +1,38 @@
+
+# Python environments and regenerable caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.npy
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary compiler output; keep packaged firmware and model artifacts
+*.o
+*.obj
+*.d
+*.su
+*.cyclo
+.uart_validation/
+
+# Machine-specific snapshots and regenerated report copies
+**/backups/
+AOI_Plan_updated_backup_*.docx
+/BaoCao_AOI_BanGiao/BaoCao_AOI/generated/
+

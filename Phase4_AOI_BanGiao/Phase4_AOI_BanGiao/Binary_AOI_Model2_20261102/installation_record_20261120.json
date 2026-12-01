@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-20",
+  "status": "programmed_verified_cold_boot_and_image_smoke_test_passed",
+  "board": "STM32N6570-DK",
+  "stlink_serial": "003F003B3234510E37333934",
+  "programming": {
+    "status": "programmed_and_verified",
+    "date": "2026-11-20T18:28:46.7721316+07:00",
+    "application_sha256": "11d18537da6d72b630e66e5f0afae9fcaed62fc3579e7cbd5bf4f90cb0f33664",
+    "model2_sha256": "ec445ed4b93efe74a628aed951a1c9c001043d1c5a5d7c0e0bb55d6af31fb2c7"
+  },
+  "preflight": {
+    "passed": true,
+    "stlink_serial": "003F003B3234510E37333934",
+    "model1_crc32": "73A94A5C",
+    "fsbl_reference_bytes_compared": 62752,
+    "fsbl_matches_reference": true,
+    "preflight_directory": "C:\\Users\\Admin\\AppData\\Local\\Temp\\AOI_Model2_Preflight_20261120_fyi2686w",
+    "board_written": false
+  },
+  "backup_directory": "C:\\Users\\Admin\\Desktop\\AOI Project\\AOI\\Phase4_AOI_BanGiao\\Phase4_AOI_BanGiao\\Binary_AOI_Model2_20261102\\backups\\20261120_182824_329",
+  "old_model2_crc32_first_706032_bytes": "01AA9877",
+  "backup_sha256": {
+    "application_before.bin": "4f8749587af766f70452ccec8e5416426d0bf67b1fa5728fa397e6b9de5ab0b9",
+    "fsbl_slot_before.bin": "cab7d642d9483859873ac931fc98646f6e2428ebc0249b700d17ec2b0d4bb193",
+    "model1_before.bin": "83e535b293ba7ec659b485ff258e4ca21db8af78a564a24cfc774620a27c9c40",
+    "model2_slot_before.bin": "b769ac62af33f5e39ab177a5f9a901689bb1cfe0fdd7d49710bfcc286d604e86"
+  },
+  "application_verified": true,
+  "model2_verified": true,
+  "cold_boot_verified": true,
+  "AI_pipeline_tested": true,
+  "cold_boot": {
+    "new_model2_boot_observed": true,
+    "USB_disconnect_observed": true,
+    "log": "C:\\Users\\Admin\\AppData\\Local\\Temp\\AOI_Model2_Coldboot_20261120.log",
+    "serial_port": "COM5",
+    "baud": 921600,
+    "model2_crc32": "701CA5D3",
+    "board_loaded_via_SWD_after_flash": false
+  },
+  "image_smoke_test": {
+    "passed": true,
+    "image": "C:\\Users\\Admin\\Desktop\\AOI Project\\AOI\\Phase4_AOI_BanGiao\\Phase4_AOI_BanGiao\\SourceCode\\anh_test.jpg",
+    "image_bytes": 6220800,
+    "serial_port": "COM5",
+    "elapsed_seconds": 75.7,
+    "pads_located": 21,
+    "threshold": 0.72,
+    "ng_count": 3,
+    "good_count": 18,
+    "model1_ms": 266,
+    "model2_ms": 201,
+    "scope": "One-image UART/geometry/NPU/LCD pipeline functional smoke test after NOR boot; not a full accuracy benchmark",
+    "log": "C:\\Users\\Admin\\AppData\\Local\\Temp\\AOI_Model2_Image_Test_20261120.log"
+  },
+  "validation_scope": "Cold boot from NOR and one-image functional NPU pipeline test. No full on-board accuracy benchmark."
+}

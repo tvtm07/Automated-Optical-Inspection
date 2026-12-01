@@ -1,0 +1,107 @@
+AOI/aoi_geometry.o
+../../AOI/aoi_geometry.c: In function 'aoi_nms':
+../../AOI/aoi_geometry.c:117:5: warning: 'kx' may be used uninitialized [-Wmaybe-uninitialized]
+  117 |     argsort(kord, kx, nk, /*ascending=*/1);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../AOI/aoi_geometry.c:41:13: note: by argument 2 of type 'const float *' to 'argsort' declared here
+   41 | static void argsort(int *idx, const float *key, int n, int ascending)
+      |             ^~~~~~~
+../../AOI/aoi_geometry.c:114:11: note: 'kx' declared here
+  114 |     float kx[AOI_MAX_DETS];
+      |           ^~
+
+Drivers/STM32N6xx_HAL_Driver/stm32n6xx_hal_dcmipp.o
+../../../../STM32Cube_FW_N6/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_hal_dcmipp.c: In function 'HAL_DCMIPP_PIPE_Suspend':
+../../../../STM32Cube_FW_N6/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_hal_dcmipp.c:1946:34: warning: array subscript 3 is above array bounds of 'volatile HAL_DCMIPP_PipeStateTypeDef[3]' [-Warray-bounds=]
+ 1946 |   pipe_state = hdcmipp->PipeState[Pipe];
+      |                ~~~~~~~~~~~~~~~~~~^~~~~~
+In file included from ../../Inc/stm32n6xx_hal_conf.h:287,
+                 from ../../../../STM32Cube_FW_N6/Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal.h:29,
+                 from ../../../../STM32Cube_FW_N6/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_hal_dcmipp.c:246:
+../../../../STM32Cube_FW_N6/Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal_dcmipp.h:457:37: note: while referencing 'PipeState'
+  457 |   __IO HAL_DCMIPP_PipeStateTypeDef  PipeState[DCMIPP_NUM_OF_PIPES];                        /*!< DCMIPP Pipes state    */
+      |                                     ^~~~~~~~~
+../../../../STM32Cube_FW_N6/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_hal_dcmipp.c: In function 'HAL_DCMIPP_PIPE_Resume':
+../../../../STM32Cube_FW_N6/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_hal_dcmipp.c:2061:34: warning: array subscript 3 is above array bounds of 'volatile HAL_DCMIPP_PipeStateTypeDef[3]' [-Warray-bounds=]
+ 2061 |   pipe_state = hdcmipp->PipeState[Pipe];
+      |                ~~~~~~~~~~~~~~~~~~^~~~~~
+../../../../STM32Cube_FW_N6/Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_hal_dcmipp.h:457:37: note: while referencing 'PipeState'
+  457 |   __IO HAL_DCMIPP_PipeStateTypeDef  PipeState[DCMIPP_NUM_OF_PIPES];                        /*!< DCMIPP Pipes state    */
+      |                                     ^~~~~~~~~
+
+Middlewares/usbx/Core System/ux_utility_pci_read.o
+In file included from ../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/inc/ux_api.h:163,
+                 from ../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/src/ux_utility_pci_read.c:28:
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/src/ux_utility_pci_read.c: In function '_ux_utility_pci_read':
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/ports/generic/inc/ux_port.h:227:60: warning: array subscript 0 is outside array bounds of 'ULONG[0]' {aka 'long unsigned int[]'} [-Warray-bounds=]
+  227 | #define outpl(a, b)                                        *((ULONG *)  (a)) =  ((ULONG)  (b))
+      |                                                            ^~~~~~~~~~~~~~~~~
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/src/ux_utility_pci_read.c:100:9: note: in expansion of macro 'outpl'
+  100 |         outpl(UX_PCI_CFG_CTRL_ADDRESS, cfg_ctrl);
+      |         ^~~~~
+cc1.exe: note: source object is likely at address zero
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/ports/generic/inc/ux_port.h:224:60: warning: array subscript 0 is outside array bounds of 'ULONG[0]' {aka 'long unsigned int[]'} [-Warray-bounds=]
+  224 | #define inpl(a)                                            *((ULONG *)  (a))
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/src/ux_utility_pci_read.c:103:16: note: in expansion of macro 'inpl'
+  103 |         return(inpl(UX_PCI_CFG_DATA_ADDRESS));
+      |                ^~~~
+cc1.exe: note: source object is likely at address zero
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/ports/generic/inc/ux_port.h:227:60: warning: array subscript 0 is outside array bounds of 'ULONG[0]' {aka 'long unsigned int[]'} [-Warray-bounds=]
+  227 | #define outpl(a, b)                                        *((ULONG *)  (a)) =  ((ULONG)  (b))
+      |                                                            ^~~~~~~~~~~~~~~~~
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/src/ux_utility_pci_read.c:108:9: note: in expansion of macro 'outpl'
+  108 |         outpl(UX_PCI_CFG_CTRL_ADDRESS, cfg_ctrl);
+      |         ^~~~~
+cc1.exe: note: source object is likely at address zero
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/ports/generic/inc/ux_port.h:223:60: warning: array subscript 0 is outside array bounds of 'USHORT[0]' {aka 'short unsigned int[]'} [-Warray-bounds=]
+  223 | #define inpw(a)                                            *((USHORT *) (a))
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/src/ux_utility_pci_read.c:111:25: note: in expansion of macro 'inpw'
+  111 |         return((USHORT)(inpw(UX_PCI_CFG_DATA_ADDRESS)));
+      |                         ^~~~
+cc1.exe: note: source object is likely at address zero
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/ports/generic/inc/ux_port.h:227:60: warning: array subscript 0 is outside array bounds of 'ULONG[0]' {aka 'long unsigned int[]'} [-Warray-bounds=]
+  227 | #define outpl(a, b)                                        *((ULONG *)  (a)) =  ((ULONG)  (b))
+      |                                                            ^~~~~~~~~~~~~~~~~
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/src/ux_utility_pci_read.c:116:9: note: in expansion of macro 'outpl'
+  116 |         outpl(UX_PCI_CFG_CTRL_ADDRESS, cfg_ctrl);
+      |         ^~~~~
+cc1.exe: note: source object is likely at address zero
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/ports/generic/inc/ux_port.h:222:60: warning: array subscript 0 is outside array bounds of 'UCHAR[0]' {aka 'unsigned char[]'} [-Warray-bounds=]
+  222 | #define inpb(a)                                            *((UCHAR *)  (a))
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/src/ux_utility_pci_read.c:119:24: note: in expansion of macro 'inpb'
+  119 |         return((ULONG)(inpb(UX_PCI_CFG_DATA_ADDRESS)));
+      |                        ^~~~
+cc1.exe: note: source object is likely at address zero
+
+Middlewares/usbx/Core System/ux_utility_pci_write.o
+In file included from ../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/inc/ux_api.h:163,
+                 from ../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/src/ux_utility_pci_write.c:28:
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/src/ux_utility_pci_write.c: In function '_ux_utility_pci_write':
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/ports/generic/inc/ux_port.h:227:60: warning: array subscript 0 is outside array bounds of 'ULONG[0]' {aka 'long unsigned int[]'} [-Warray-bounds=]
+  227 | #define outpl(a, b)                                        *((ULONG *)  (a)) =  ((ULONG)  (b))
+      |                                                            ^~~~~~~~~~~~~~~~~
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/src/ux_utility_pci_write.c:100:9: note: in expansion of macro 'outpl'
+  100 |         outpl(UX_PCI_CFG_CTRL_ADDRESS, cfg_ctrl);
+      |         ^~~~~
+cc1.exe: note: source object is likely at address zero
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/ports/generic/inc/ux_port.h:227:60: warning: array subscript 0 is outside array bounds of 'ULONG[0]' {aka 'long unsigned int[]'} [-Warray-bounds=]
+  227 | #define outpl(a, b)                                        *((ULONG *)  (a)) =  ((ULONG)  (b))
+      |                                                            ^~~~~~~~~~~~~~~~~
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/src/ux_utility_pci_write.c:103:9: note: in expansion of macro 'outpl'
+  103 |         outpl(UX_PCI_CFG_DATA_ADDRESS, value);
+      |         ^~~~~
+cc1.exe: note: source object is likely at address zero
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/ports/generic/inc/ux_port.h:227:60: warning: array subscript 0 is outside array bounds of 'ULONG[0]' {aka 'long unsigned int[]'} [-Warray-bounds=]
+  227 | #define outpl(a, b)                                        *((ULONG *)  (a)) =  ((ULONG)  (b))
+      |                                                            ^~~~~~~~~~~~~~~~~
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/src/ux_utility_pci_write.c:109:9: note: in expansion of macro 'outpl'
+  109 |         outpl(UX_PCI_CFG_CTRL_ADDRESS, cfg_ctrl);
+      |         ^~~~~
+cc1.exe: note: source object is likely at address zero
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/ports/generic/inc/ux_port.h:227:60: warning: array subscript 0 is outside array bounds of 'ULONG[0]' {aka 'long unsigned int[]'} [-Warray-bounds=]
+  227 | #define outpl(a, b)                                        *((ULONG *)  (a)) =  ((ULONG)  (b))
+      |                                                            ^~~~~~~~~~~~~~~~~
+../../../../STM32Cube_FW_N6/Middlewares/ST/usbx/common/core/src/ux_utility_pci_write.c:118:9: note: in expansion of macro 'outpl'
+  118 |         outpl(UX_PCI_CFG_CTRL_ADDRESS, cfg_ctrl);
+      |         ^~~~~
+cc1.exe: note: source object is likely at address zero

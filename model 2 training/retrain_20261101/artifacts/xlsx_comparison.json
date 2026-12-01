@@ -1,0 +1,15 @@
+﻿{
+  "xlsx_file": "nhan_nguoi2.csv.xlsx",
+  "xlsx_rows": 8116,
+  "xlsx_headers": [
+    "stem",
+    "pad_index",
+    "path",
+    "label",
+    "by"
+  ],
+  "csv_rows": 8116,
+  "row_for_row_identical_to_csv": false,
+  "same_keys": true,
+  "label_differences": 1
+}

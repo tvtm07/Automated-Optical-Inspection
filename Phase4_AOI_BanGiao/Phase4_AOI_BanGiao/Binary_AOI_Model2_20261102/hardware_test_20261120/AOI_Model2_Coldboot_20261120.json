@@ -1,0 +1,9 @@
+{
+  "new_model2_boot_observed": true,
+  "USB_disconnect_observed": true,
+  "log": "C:\\Users\\Admin\\AppData\\Local\\Temp\\AOI_Model2_Coldboot_20261120.log",
+  "serial_port": "COM5",
+  "baud": 921600,
+  "model2_crc32": "701CA5D3",
+  "board_loaded_via_SWD_after_flash": false
+}

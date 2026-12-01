@@ -1,0 +1,118 @@
+{
+  "utc_created": "2026-11-01T13:16:35.074461+00:00",
+  "sources": [
+    {
+      "file": "nhan_nguoi1.csv",
+      "sha256": "2cee2e9d6eefb56594f46717751b1c265447e54f3597bacf3873d460a8925683",
+      "n": 8116,
+      "labels": {
+        "ng": 5108,
+        "good": 2987,
+        "review": 18,
+        "bad": 3
+      }
+    },
+    {
+      "file": "nhan_nguoi2.csv",
+      "sha256": "e119ecc5f46d202f962d16e6553d8f1235eec2c81c46a298f81d0b053ec97fc5",
+      "n": 8116,
+      "labels": {
+        "ng": 5507,
+        "good": 2592,
+        "review": 12,
+        "bad": 5
+      }
+    },
+    {
+      "file": "nhan_nguoi3.csv",
+      "sha256": "b731daae34308c88fc12fa4563938c237bb50d41452fe337a100a71236225d4b",
+      "n": 8116,
+      "labels": {
+        "ng": 4121,
+        "good": 3981,
+        "review": 13,
+        "bad": 1
+      }
+    }
+  ],
+  "image_count": 8116,
+  "original_frame_count": 387,
+  "usable": 8101,
+  "consensus": {
+    "unanimous": 5972,
+    "majority": 2129,
+    "excluded": 15
+  },
+  "labels": {
+    "ng": 4975,
+    "good": 3126
+  },
+  "pairwise": [
+    {
+      "annotators": [
+        1,
+        2
+      ],
+      "binary_n": 8079,
+      "binary_agreement": 0.8496101002599331,
+      "cohen_kappa": 0.667721051396381
+    },
+    {
+      "annotators": [
+        1,
+        3
+      ],
+      "binary_n": 8081,
+      "binary_agreement": 0.8099245142927856,
+      "cohen_kappa": 0.6180801892722776
+    },
+    {
+      "annotators": [
+        2,
+        3
+      ],
+      "binary_n": 8085,
+      "binary_agreement": 0.8207792207792208,
+      "cohen_kappa": 0.6390722299799975
+    }
+  ],
+  "fleiss_kappa_binary_triplets": 0.6373760506453124,
+  "raw_duplicate_groups": 0,
+  "decoded_duplicate_groups": 0,
+  "old_merged_csv_comparison": {
+    "matched": 8091,
+    "disagreed": 2217
+  },
+  "split_method": "StratifiedGroupKFold(7, shuffle=True, random_state=42); fold0=test, fold1=val, rest=train; group=original stem, union exact decoded duplicates",
+  "user_capture_information": "User answered no to repeated specimen/capture-session question",
+  "splits": {
+    "test": {
+      "n": 1151,
+      "frames": 55,
+      "groups": 55,
+      "labels": {
+        "ng": 702,
+        "good": 449
+      }
+    },
+    "train": {
+      "n": 5801,
+      "frames": 277,
+      "groups": 277,
+      "labels": {
+        "ng": 3571,
+        "good": 2230
+      }
+    },
+    "val": {
+      "n": 1149,
+      "frames": 55,
+      "groups": 55,
+      "labels": {
+        "ng": 702,
+        "good": 447
+      }
+    }
+  },
+  "dataset_fingerprint": "32316216566b91282e323ff9af58c7f53c4a36a865a62ef16fce4a8e3e320868"
+}
